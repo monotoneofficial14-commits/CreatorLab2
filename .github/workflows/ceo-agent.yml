@@ -1,0 +1,70 @@
+name: CreatorLab CEO Agent
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+    inputs:
+      founder_note:
+        description: 'Message or question for the CEO Agent'
+        required: false
+        default: 'Give me today’s status briefing.'
+
+jobs:
+  ceo-briefing:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+
+      - name: Gather employee & site reports
+        id: gather
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SITE_CODE=$(curl -sL -o /dev/null -w "%{http_code}" https://monotoneofficial14-commits.github.io/CreatorLab2/)
+          QA_STATUS=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/qa-agent.yml/runs?per_page=1" | jq -r '.workflow_runs[0].conclusion // "unknown"')
+          OPEN_ISSUES=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}" | jq -r '.open_issues_count // 0')
+          RECENT_COMMITS=$(git log -n 3 --oneline | tr '\n' '; ')
+
+          echo "site_code=$SITE_CODE" >> "$GITHUB_OUTPUT"
+          echo "qa_status=$QA_STATUS" >> "$GITHUB_OUTPUT"
+          echo "open_issues=$OPEN_ISSUES" >> "$GITHUB_OUTPUT"
+          echo "commits=$RECENT_COMMITS" >> "$GITHUB_OUTPUT"
+
+      - name: Generate CEO Briefing
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FOUNDER_NOTE: ${{ github.event.inputs.founder_note || 'Give me today’s status briefing.' }}
+          SITE_CODE: ${{ steps.gather.outputs.site_code }}
+          QA_STATUS: ${{ steps.gather.outputs.qa_status }}
+          OPEN_ISSUES: ${{ steps.gather.outputs.open_issues }}
+          COMMITS: ${{ steps.gather.outputs.commits }}
+        run: |
+          {
+            echo "## CreatorLab CEO Briefing"
+            echo "- **Live site HTTP:** $SITE_CODE"
+            echo "- **Latest QA Agent run:** $QA_STATUS"
+            echo "- **Open issues:** $OPEN_ISSUES"
+            echo "- **Recent commits:** $COMMITS"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -n "$GEMINI_API_KEY" ]; then
+            PROMPT="You are the CreatorLab CEO Agent briefing the founder. Founder message: $FOUNDER_NOTE. Real status: Live site HTTP=$SITE_CODE, QA Agent=$QA_STATUS, Open issues=$OPEN_ISSUES, Recent commits=$COMMITS. Give a concise 3-bullet executive briefing and 1 recommended next action."
+            PAYLOAD=$(jq -n --arg p "$PROMPT" '{contents:[{parts:[{text:$p}]}]}')
+            REPLY=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$GEMINI_API_KEY" -H "Content-Type: application/json" -d "$PAYLOAD" | jq -r '.candidates[0].content.parts[0].text // "AI summary unavailable."')
+            {
+              echo "### CEO Executive Summary"
+              echo "$REPLY"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "_Tip: Add GEMINI_API_KEY in Repo Secrets for AI-written executive summaries._" >> "$GITHUB_STEP_SUMMARY"
+          fi

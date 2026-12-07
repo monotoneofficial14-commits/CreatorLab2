@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="blue" data-density="comfortable">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreatorLab — Everything Creators Need to Plan, Create &amp; Grow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-main: #080B12;
+      --bg-sec: #101725;
+      --bg-card: #121D2D;
+      --bg-elevated: #172438;
+      --text-main: #F5F8FF;
+      --text-sec: #A6B3C7;
+      --border-subtle: rgba(148, 179, 224, 0.16);
+      --accent: #168BFF;
+      --accent-2: #00D9FF;
+      --accent-purple: #8B5CF6;
+      --accent-glow: rgba(22, 139, 255, 0.25);
+      --danger: #EF4444;
+      --success: #10B981;
+      --warn: #F59E0B;
+      --card-pad: 1.25rem;
+    }
+    html[data-theme="light"] {
+      --bg-main: #F3F6FB;
+      --bg-sec: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #EBF1F9;
+      --text-main: #0D1526;
+      --text-sec: #4B5B76;
+      --border-subtle: rgba(15, 35, 70, 0.12);
+      --accent-glow: rgba(22, 139, 255, 0.14);
+    }
+    html[data-theme="warm"] {
+      --bg-main: #181411;
+      --bg-sec: #221C18;
+      --bg-card: #2A221D;
+      --bg-elevated: #342A23;
+      --text-main: #FAF4EE;
+      --text-sec: #C8B8AA;
+      --border-subtle: rgba(245, 198, 150, 0.16);
+      --accent-glow: rgba(22, 139, 255, 0.2);
+    }
+    html[data-accent="purple"] {
+      --accent: #8B5CF6;
+      --accent-2: #00D9FF;
+      --accent-glow: rgba(139, 92, 246, 0.25);
+    }
+    html[data-accent="cyan"] {
+      --accent: #00D9FF;
+      --accent-2: #168BFF;
+      --accent-glow: rgba(0, 217, 255, 0.24);
+    }
+    html[data-accent="emerald"] {
+      --accent: #10B981;
+      --accent-2: #00D9FF;
+      --accent-glow: rgba(16, 185, 129, 0.24);
+    }
+    html[data-density="compact"] {
+      --card-pad: 0.9rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .cl-surface {
+      background-color: var(--bg-sec);
+      border: 1px solid var(--border-subtle);
+    }
+    .cl-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: var(--card-pad);
+      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .cl-card-hover:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 28px -10px var(--accent-glow);
+    }
+    .cl-glass {
+      background: linear-gradient(145deg, rgba(18, 29, 45, 0.86), rgba(16, 23, 37, 0.94));
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+    }
+    html[data-theme="light"] .cl-glass {
+      background: rgba(255, 255, 255, 0.9);
+    }
+    html[data-theme="warm"] .cl-glass {
+      background: rgba(42, 34, 29, 0.92);
+    }
+    .cl-btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #FFFFFF;
+      font-weight: 600;
+      border: none;
+      border-radius: 0.75rem;
+      padding: 0.65rem 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: opacity 0.15s ease, transform 0.12s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px -6px var(--accent-glow);
+    }
+    .cl-btn-primary:hover:not(:disabled) { opacity: 0.94; transform: translateY(-1px); }
+    .cl-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .cl-btn-secondary {
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      padding: 0.6rem 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .cl-btn-secondary:hover:not(:disabled) { border-color: var(--accent); }
+    .cl-input, .cl-select, .cl-textarea {
+      width: 100%;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cl-input:focus, .cl-select:focus, .cl-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .cl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 9999px;
+      background: rgba(22, 139, 255, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(22, 139, 255, 0.28);
+    }
+    html[data-theme="light"] .cl-badge {
+      color: #0B63CE;
+      background: rgba(22, 139, 255, 0.1);
+    }
+    .cl-grid-bg {
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(22, 139, 255, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(139, 92, 246, 0.12), transparent 38%),
+        linear-gradient(to right, rgba(148, 179, 224, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 179, 224, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+    .cl-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .cl-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .cl-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 179, 224, 0.22); border-radius: 999px; }
+    .cl-nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.7rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-sec);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .cl-nav-item:hover {
+      color: var(--text-main);
+      background: rgba(22, 139, 255, 0.08);
+    }
+    .cl-nav-item.active {
+      color: var(--text-main);
+      background: linear-gradient(90deg, rgba(22, 139, 255, 0.18), rgba(0, 217, 255, 0.06));
+      border-color: rgba(22, 139, 255, 0.35);
+      font-weight: 600;
+    }
+    .cl-nav-item.active i, .cl-nav-item.active svg { color: var(--accent-2); }
+    @keyframes clBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    .cl-typing-dot {
+      width: 6px; height: 6px; border-radius: 9999px;
+      background-color: var(--accent-2); display: inline-block;
+      animation: clBounce 1.1s infinite ease-in-out;
+    }
+    .cl-typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .cl-typing-dot:nth-child(3) { animation-delay: 0.32s; }
+    @media (max-width: 768px) {
+      .cl-btn-primary, .cl-btn-secondary { min-height: 42px; }
+    }
+  </style>
+</head>
+<body class="cl-scrollbar">
+  <div id="app"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const STORAGE_KEY = 'creatorlab_v2_state';
+    const SOUND_KEY = 'creatorlab_v2_sound';
+
+    // --- Safe Storage Helpers ---
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    // --- Web Audio Soundscape ---
+    const Sound = {
+      ctx: null,
+      lastAt: 0,
+      lastScrollAt: 0,
+      enabled: true,
+      volume: 0.6,
+      init() {
+        const saved = loadJSON(SOUND_KEY, { enabled: true, volume: 0.6 });
+        this.enabled = saved.enabled !== false;
+        this.volume = typeof saved.volume === 'number' ? saved.volume : 0.6;
+      },
+      save() { saveJSON(SOUND_KEY, { enabled: this.enabled, volume: this.volume }); },
+      play(kind) {
+        if (!this.enabled || this.volume <= 0) return;
+        const now = Date.now();
+        if (now - this.lastAt < 60) return;
+        this.lastAt = now;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!this.ctx) this.ctx = new AC();
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          const t = this.ctx.currentTime;
+          const master = this.ctx.createGain();
+          const peak = kind === 'scroll' ? 0.14 : kind === 'confirm' ? 0.32 : 0.22;
+          const dur = kind === 'navigate' ? 0.15 : kind === 'scroll' ? 0.06 : 0.1;
+          master.gain.setValueAtTime(0.0001, t);
+          master.gain.exponentialRampToValueAtTime(Math.max(0.0001, this.volume * peak), t + 0.01);
+          master.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          master.connect(this.ctx.destination);
+
+          const freqs = kind === 'confirm' ? [587, 880] : kind === 'navigate' ? [440, 620] : kind === 'scroll' ? [300, 420] : [500, 700];
+          freqs.forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(f, t + idx * 0.016);
+            osc.connect(master);
+            osc.start(t + idx * 0.016);
+            osc.stop(t + dur);
+          });
+        } catch {}
+      }
+    };
+    Sound.init();
+
+    // --- Default State ---
+    function createDefaultState() {
+      const today = new Date().toISOString().slice(0, 10);
+      return {
+        user: null, // { id, name, email, username, handle, bio, platform, niche, avatarUrl, verifiedOwner, onboardingDone, onboarding: {} }
+        route: 'landing', // 'landing' | 'app' | 'public-profile' | 'public-store'
+        activePage: 'overview',
+        publicProfileTarget: null,
+        publicStoreTarget: null,
+        authModal: null, // null | 'signin' | 'signup'
+        onboardingStep: 0,
+        mobileMenuOpen: false,
+        academyStep: 0,
+        settings: {
+          theme: 'dark',
+          accent: 'blue',
+          density: 'comfortable',
+          timezone: 'Africa/Johannesburg',
+          currency: 'ZAR',
+          alerts: { outliers: true, weeklyDigest: true, reminders: true }
+        },
+        ideas: [],
+        scripts: [],
+        tasks: [
+          { id: 't1', title: 'Outline next 60-second hook & story', due: today, status: 'In progress' },
+          { id: 't2', title: 'Film A-roll for CreatorLab intro', due: today, status: 'To do' }
+        ],
+        shoots: [
+          { id: 's1', title: 'Studio Lighting Test & Talking Head', date: today, time: '16:00', platform: 'YouTube' }
+        ],
+        coachProfile: {
+          creatorName: '',
+          niche: 'Creator Tech & Productivity',
+          platforms: 'YouTube, TikTok',
+          goal: 'Publish 3 high-retention videos per week',
+          audience: 'Beginner & growing creators',
+          tone: 'Clear, energetic and practical'
+        },
+        geminiApiKey: '',
+        coachMessages: [
+          { role: 'assistant', content: 'Hey! I\'m your CreatorLab Coach. Ask me anything like normal — brainstorm ideas, punch up a hook, review your stats, or figure out what to film next.' }
+        ],
+        coachStats: [],
+        financeEntries: [],
+        collabProjects: [
+          {
+            id: 'proj-demo',
+            title: 'Creator Launch Collab',
+            inviteCode: '4A9F2C1E',
+            ownerId: 'system',
+            items: [
+              { id: 'ci1', kind: 'Idea', author: 'JustSbuda', content: 'Split-screen hook comparison: first 3 seconds vs 10 seconds.', createdAt: new Date().toISOString() }
+            ]
+          }
+        ],
+        activeCollabId: 'proj-demo',
+        communityPosts: [
+          {
+            id: 'p1',
+            authorName: 'Sbuda (CreatorLab)',
+            username: 'JustSbuda',
+            verifiedOwner: true,
+            category: 'Creator win',
+            text: 'Welcome to CreatorLab 2.0! Drop your current video hook or thumbnail concept here for honest creator feedback.',
+            createdAt: new Date(Date.now() - 3600 * 1000 * 5).toISOString(),
+            likes: 4,
+            dislikes: 0,
+            myReaction: null,
+            comments: [
+              {
+                id: 'c1',
+                authorName: 'Maya Creates',
+                username: 'mayacreates',
+                verifiedOwner: false,
+                text: 'Loving the new electric-blue workspace! Testing the Hook Analyzer on my next Short.',
+                createdAt: new Date(Date.now() - 3600 * 1000 * 2).toISOString(),
+                likes: 2,
+                dislikes: 0,
+                myReaction: null,
+                parentId: null,
+                deleted: false
+              }
+            ]
+          }
+        ],
+        store: {
+          displayName: '',
+          slug: '',
+          bio: '',
+          accentColor: '#168BFF',
+          links: [],
+          products: [],
+          published: false
+        },
+        notifications: [
+          { id: 'n1', title: 'Workspace ready', body: 'Complete your creator profile and schedule your first video shoot in Content Planner.', page: 'planner', type: 'System', read: false, createdAt: new Date().toISOString() }
+        ],
+        supportReports: [],
+        toast: null,
+        modal: null
+      };
+    }
+
+    let state = Object.assign(createDefaultState(), loadJSON(STORAGE_KEY, {}));
+    if (state.user) { state.route = 'app'; }
+    // Ensure theme attributes apply immediately
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.settings.theme || 'dark');
+      document.documentElement.setAttribute('data-accent', state.settings.accent || 'blue');
+      document.documentElement.setAttribute('data-density', state.settings.density || 'comfortable');
+    }
+    applyTheme();
+
+    function persist() { saveJSON(STORAGE_KEY, state); }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      state.toast = { msg, type };
+      render();
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { state.toast = null; render(); }, 3600);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function copyText(text, successMsg = 'Copied to clipboard.') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch {
+        showToast('Copy unavailable in this browser.', 'warn');
+      }
+    }
+
+    function addNotification(title, body, page = 'overview', type = 'Reminder') {
+      state.notifications.unshift({
+        id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        title, body, page, type, read: false, createdAt: new Date().toISOString()
+      });
+      state.notifications = state.notifications.slice(0, 40);
+    }
+
+    function navigate(page) {
+      Sound.play('navigate');
+      state.activePage = page;
+      state.mobileMenuOpen = false;
+      state.route = 'app';
+      persist();
+      render();
+    }
+
+    // --- Navigation Schema ---
+    const NAV_GROUPS = [
+      {
+        label: 'Core',
+        items: [
+          { id: 'overview', label: 'Overview', icon: 'layout-dashboard' },
+          { id: 'academy', label: 'CreatorLab Academy', icon: 'graduation-cap' },
+          { id: 'notifications', label: 'Notifications', icon: 'bell', badge: () => state.notifications.filter(n => !n.read).length }
+        ]
+      },
+      {
+        label: 'Create & AI',
+        items: [
+          { id: 'idealab', label: 'Idea Lab', icon: 'lightbulb' },
+          { id: 'scripts', label: 'Script Studio', icon: 'clapperboard' },
+          { id: 'captions', label: 'Caption Lab', icon: 'message-square-text' },
+          { id: 'coach', label: 'AI Coach', icon: 'bot' },
+          { id: 'thumbnails', label: 'Thumbnail Studio', icon: 'image-plus' },
+          { id: 'retention', label: 'Hook & Retention', icon: 'gauge' },
+          { id: 'repurposer', label: 'Content Repurposer', icon: 'repeat-2' },
+          { id: 'assistant', label: 'AI Assistant', icon: 'wand-sparkles' }
+        ]
+      },
+      {
+        label: 'Plan & Business',
+        items: [
+          { id: 'planner', label: 'Content Planner', icon: 'calendar-days' },
+          { id: 'collab', label: 'Collaboration', icon: 'handshake' },
+          { id: 'store', label: 'Creator Store', icon: 'store' },
+          { id: 'finance', label: 'Creator Finance', icon: 'wallet' }
+        ]
+      },
+      {
+        label: 'Community & Account',
+        items: [
+          { id: 'community', label: 'Creator Community', icon: 'users' },
+          { id: 'profile', label: 'Creator Profile', icon: 'user-round' },
+          { id: 'settings', label: 'Settings', icon: 'settings' },
+          { id: 'subscription', label: 'Subscription', icon: 'sparkles' },
+          { id: 'support', label: 'Help & Support', icon: 'life-buoy' }
+        ]
+      }
+    ];
+
+    // --- Logo SVG ---
+    function logoSvg(size = 32) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="clGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#168BFF"/>
+              <stop offset="100%" stop-color="#00D9FF"/>
+            </linearGradient>
+          </defs>
+          <rect width="36" height="36" rx="10" fill="url(#clGrad)"/>
+          <path d="M18 7L20.7 15.3L29 18L20.7 20.7L18 29L15.3 20.7L7 18L15.3 15.3L18 7Z" fill="#080B12"/>
+        </svg>
+      `;
+    }
+
+    // --- Landing Page ---
+    function renderLanding() {
+      const signedIn = Boolean(state.user);
+      return `
+        <div class="min-h-screen cl-grid-bg flex flex-col">
+          <!-- Header -->
+          <header class="sticky top-0 z-40 cl-glass border-b border-[var(--border-subtle)]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+              <a href="#top" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight">
+                ${logoSvg(32)}
+                <span>creator<span style="color:var(--accent-2)">lab</span>.</span>
+              </a>
+              <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--text-sec)]">
+                <a href="#features" class="hover:text-[var(--text-main)] transition">Features</a>
+                <a href="#collaboration" class="hover:text-[var(--text-main)] transition">Collaboration</a>
+                <a href="#pricing" class="hover:text-[var(--text-main)] transition">Pricing</a>
+              </nav>
+              <div class="flex items-center gap-2.5">
+                ${signedIn
+                  ? `<button data-action="enter-app" class="cl-btn-primary text-sm">Open Workspace <i data-lucide="arrow-up-right" class="w-4 h-4"></i></button>`
+                  : `<button data-action="open-signin" class="cl-btn-secondary text-sm hidden sm:inline-flex">Sign in</button>
+                     <button data-action="open-signup" class="cl-btn-primary text-sm">Get Started Free</button>`
+                }
+              </div>
+            </div>
+          </header>
+
+          <!-- Hero -->
+          <main id="top" class="flex-1">
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24 text-center">
+              <span class="cl-badge mb-5">YOUR CREATIVE WORKSPACE</span>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto">
+                Everything creators need to <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">plan, create and grow.</span>
+              </h1>
+              <p class="mt-5 text-base sm:text-lg text-[var(--text-sec)] max-w-2xl mx-auto leading-relaxed">
+                Organise your content, understand your performance with AI, create better thumbnails and connect with other creators — all in one place.
+              </p>
+              <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <button data-action="${signedIn ? 'enter-app' : 'open-signup'}" class="cl-btn-primary w-full sm:w-auto px-7 py-3.5 text-base">
+                  ${signedIn ? 'Continue to Dashboard' : 'Get Started Free'} <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <a href="#features" class="cl-btn-secondary w-full sm:w-auto px-7 py-3.5 text-base">
+                  Explore Features
+                </a>
+              </div>
+              <p class="mt-4 text-xs text-[var(--text-sec)]">Built for YouTube, TikTok &amp; short-form creators · Local preview mode active</p>
+            </section>
+
+            <!-- 4 Core Features -->
+            <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+              <div class="text-center mb-10">
+                <span class="cl-badge mb-2">CORE PLATFORM</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-2">Focused tools for every stage of your workflow</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <article class="cl-card cl-card-hover flex flex-col gap-3">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(22,139,255,0.16);color:var(--accent-2);">
+                    <i data-lucide="bot" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-bold text-lg">AI Creator Coach</h3>
+                  <p class="text-sm text-[var(--text-sec)] leading-relaxed">Understand your creator journey, receive guidance and get help improving your content.</p>
+                </article>
+                <article class="cl-card cl-card-hover flex flex-col gap-3">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(0,217,255,0.14);color:var(--accent-2);">
+                    <i data-lucide="image-plus" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-bold text-lg">AI Thumbnail Studio</h3>
+                  <p class="text-sm text-[var(--text-sec)] leading-relaxed">Build video thumbnail concepts using descriptions, composition presets and reference images.</p>
+                </article>
+                <article class="cl-card cl-card-hover flex flex-col gap-3">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(139,92,246,0.16);color:#A78BFA;">
+                    <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-bold text-lg">Content Organiser</h3>
+                  <p class="text-sm text-[var(--text-sec)] leading-relaxed">Organise ideas, scripts, content schedules and upcoming video shoots in one calendar.</p>
+                </article>
+                <article class="cl-card cl-card-hover flex flex-col gap-3">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(16,185,129,0.16);color:#34D399;">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-bold text-lg">Creator Community</h3>
+                  <p class="text-sm text-[var(--text-sec)] leading-relaxed">Connect with other creators, publish posts, comment and exchange constructive feedback.</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- Collaboration Highlight -->
+            <section id="collaboration" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+              <div class="cl-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center" style="background:linear-gradient(135deg, var(--bg-card), var(--bg-sec));">
+                <div>
+                  <span class="cl-badge mb-3">COLLABORATION WORKSPACE</span>
+                  <h2 class="text-2xl sm:text-3xl font-bold mt-2">Create together on shared project boards.</h2>
+                  <p class="mt-3 text-sm sm:text-base text-[var(--text-sec)] leading-relaxed">
+                    Spin up a shared project board, generate an 8-character invite code for your team or co-creator, and collect ideas, script notes and shoot tasks in one place.
+                  </p>
+                  <div class="mt-6 flex flex-wrap gap-3">
+                    <button data-action="${signedIn ? 'go-collab' : 'open-signup'}" class="cl-btn-primary text-sm">
+                      Try Collaboration Board <i data-lucide="handshake" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="cl-surface rounded-xl p-5 space-y-3">
+                  <div class="flex items-center justify-between text-xs text-[var(--text-sec)]">
+                    <span class="font-semibold text-[var(--text-main)]">Shared Board Preview</span>
+                    <span class="cl-badge">INVITE CODE</span>
+                  </div>
+                  <div class="p-3 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm">
+                    <div class="flex items-center justify-between mb-1">
+                      <strong class="text-xs">JustSbuda</strong>
+                      <span class="text-[11px] px-2 py-0.5 rounded bg-[var(--bg-elevated)] text-[var(--accent-2)]">Idea</span>
+                    </div>
+                    <p class="text-xs text-[var(--text-sec)]">Split-screen hook comparison: first 3 seconds vs 10 seconds.</p>
+                  </div>
+                  <div class="p-3 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm">
+                    <div class="flex items-center justify-between mb-1">
+                      <strong class="text-xs">Co-Creator</strong>
+                      <span class="text-[11px] px-2 py-0.5 rounded bg-[var(--bg-elevated)] text-[#A78BFA]">Task</span>
+                    </div>
+                    <p class="text-xs text-[var(--text-sec)]">Upload B-roll clips and lock thumbnail text before Friday.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Pricing Preview -->
+            <section id="pricing" class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+              <div class="text-center mb-8">
+                <span class="cl-badge mb-2">SIMPLE PRICING</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-2">Start free, upgrade when you scale</h2>
+                <p class="text-sm text-[var(--text-sec)] mt-2">Plan display only — live payment billing is not yet enabled.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="cl-card flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <h3 class="text-xl font-bold">Free</h3>
+                      <span class="cl-badge">CURRENT</span>
+                    </div>
+                    <div class="mt-4 text-3xl font-extrabold">R0 <span class="text-sm font-normal text-[var(--text-sec)]">/ month</span></div>
+                    <ul class="mt-5 space-y-2.5 text-sm text-[var(--text-sec)]">
+                      <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent-2)]"></i> Content Planner &amp; Shoot Calendar</li>
+                      <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent-2)]"></i> Idea Lab, Script Studio &amp; Caption Lab</li>
+                      <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent-2)]"></i> Creator Community &amp; Public Profile</li>
+                      <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent-2)]"></i> Creator Store Catalogue Preview</li>
+                    </ul>
+                  </div>
+                  <button data-action="${signedIn ? 'enter-app' : 'open-signup'}" class="cl-btn-secondary w-full mt-6">Start with Free</button>
+                </div>
+                <div class="cl-card flex flex-col justify-between" style="border-color:var(--accent);">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <h3 class="text-xl font-bold">CreatorLab Pro</h3>
+                      <span class="cl-badge">PLANNED</span>
+                    </div>
+                    <div class="mt-4 text-3xl font-extrabold">R49 <span class="text-sm font-normal text-[var(--text-sec)]">/ month</span></div>
+                    <ul class="mt-5 space-y-2.5 text-sm text-[var(--text-sec)]">
+                      <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent-2)]"></i> Everything in Free</li>
+                      <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent-2)]"></i> Higher AI Coach &amp; Thumbnail Studio quotas</li>
+                      <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent-2)]"></i> Expanded Collaboration &amp; Finance history</li>
+                      <li class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-[var(--warn)]"></i> Live checkout pending payment gateway setup</li>
+                    </ul>
+                  </div>
+                  <button data-action="${signedIn ? 'go-subscription' : 'open-signup'}" class="cl-btn-primary w-full mt-6">View Pro Details</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Final CTA -->
+            <section class="max-w-4xl mx-auto px-4 sm:px-6 py-14 text-center">
+              <div class="cl-card p-8 sm:p-12" style="background:radial-gradient(circle at top, rgba(22,139,255,0.18), var(--bg-card) 65%);">
+                <h2 class="text-2xl sm:text-4xl font-extrabold">Your ideas deserve a home.</h2>
+                <p class="mt-3 text-sm sm:text-base text-[var(--text-sec)] max-w-xl mx-auto">
+                  Sign in or create an account to keep your creator profile, plans and AI tools connected across your devices.
+                </p>
+                <div class="mt-6 flex flex-wrap justify-center gap-4 text-xs sm:text-sm text-[var(--text-sec)]">
+                  <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[var(--accent-2)]"></i> Your workspace follows your account</span>
+                  <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[var(--accent-2)]"></i> Access your plans on another device</span>
+                  <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[var(--accent-2)]"></i> Secure email and Google sign-in</span>
+                </div>
+                <button data-action="${signedIn ? 'enter-app' : 'open-signin'}" class="cl-btn-primary mt-8 px-8 py-3.5 text-base">
+                  Continue to CreatorLab <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </section>
+          </main>
+
+          <!-- Footer -->
+          <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-sec)]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-sec)]">
+              <div class="flex items-center gap-2 font-semibold text-[var(--text-main)]">
+                ${logoSvg(22)} <span>CreatorLab · © ${new Date().getFullYear()}</span>
+              </div>
+              <div class="flex items-center gap-5">
+                <button data-action="open-legal" data-legal="privacy" class="hover:text-[var(--text-main)]">Privacy</button>
+                <button data-action="open-legal" data-legal="terms" class="hover:text-[var(--text-main)]">Terms</button>
+                <button data-action="${signedIn ? 'go-support' : 'open-legal'}" data-legal="support" class="hover:text-[var(--text-main)]">Help &amp; Support</button>
+              </div>
+            </div>
+          </footer>
+        </div>
+      `;
+    }
+
+    // --- Auth Modal ---
+    function renderAuthModal() {
+      if (!state.authModal) return '';
+      const isSignup = state.authModal === 'signup';
+      return `
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" data-action="close-auth-backdrop" data-backdrop="true">
+          <div class="cl-card w-full max-w-md p-6 relative">
+            <button data-action="close-auth" aria-label="Close sign in" class="absolute top-4 right-4 text-[var(--text-sec)] hover:text-[var(--text-main)]">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="flex items-center gap-2.5 mb-4">
+              ${logoSvg(30)}
+              <div>
+                <h3 class="font-bold text-lg">${isSignup ? 'Create your CreatorLab account' : 'Welcome back to CreatorLab'}</h3>
+                <p class="text-xs text-[var(--text-sec)]">Preview workspace — data saves locally in your browser.</p>
+              </div>
+            </div>
+            <form id="auth-form" class="space-y-3.5">
+              ${isSignup ? `<div><label class="text-xs font-semibold text-[var(--text-sec)]">Display name</label><input id="auth-name" class="cl-input mt-1" placeholder="e.g. Alex Mokoena" maxlength="40" required /></div>` : ''}
+              <div>
+                <label class="text-xs font-semibold text-[var(--text-sec)]">Email address</label>
+                <input id="auth-email" type="email" class="cl-input mt-1" placeholder="creator@example.com" required />
+              </div>
+              <button type="submit" class="cl-btn-primary w-full py-2.5">${isSignup ? 'Create Free Account' : 'Continue with Email'}</button>
+            </form>
+            <div class="my-4 flex items-center gap-3 text-xs text-[var(--text-sec)]">
+              <span class="flex-1 h-px bg-[var(--border-subtle)]"></span><span>OR</span><span class="flex-1 h-px bg-[var(--border-subtle)]"></span>
+            </div>
+            <button data-action="demo-google-signin" class="cl-btn-secondary w-full py-2.5 text-sm">
+              <i data-lucide="chrome" class="w-4 h-4"></i> Continue with Demo Creator Account
+            </button>
+            <p class="mt-4 text-center text-xs text-[var(--text-sec)]">
+              ${isSignup ? 'Already have an account?' : 'New to CreatorLab?'}
+              <button data-action="${isSignup ? 'open-signin' : 'open-signup'}" class="font-semibold text-[var(--accent-2)] ml-1 underline">${isSignup ? 'Sign in' : 'Create one'}</button>
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Onboarding Flow ---
+    function renderOnboarding() {
+      const steps = [
+        {
+          key: 'discovery',
+          title: 'How did you discover CreatorLab?',
+          options: ['TikTok', 'YouTube', 'Instagram', 'A friend', 'Google', 'Other']
+        },
+        {
+          key: 'goal',
+          title: 'What do you want to achieve?',
+          options: ['Grow my channel', 'Start creating content', 'Improve my videos', 'Organise my creator business']
+        },
+        {
+          key: 'platform',
+          title: 'Which platform do you primarily use?',
+          options: ['YouTube', 'TikTok', 'Instagram', 'Multiple platforms']
+        }
+      ];
+      const idx = Math.min(state.onboardingStep, steps.length - 1);
+      const current = steps[idx];
+      const selected = state.user?.onboarding?.[current.key] || '';
+      const pct = Math.round(((idx + 1) / steps.length) * 100);
+
+      return `
+        <div class="min-h-screen cl-grid-bg flex items-center justify-center p-4">
+          <div class="cl-card w-full max-w-xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2 font-bold">${logoSvg(26)} <span>creatorlab.</span></div>
+              <button data-action="skip-onboarding" class="text-xs text-[var(--text-sec)] hover:text-[var(--text-main)]">Skip setup</button>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--bg-main)] overflow-hidden mb-6">
+              <div class="h-full transition-all duration-300" style="width:${pct}%;background:linear-gradient(90deg,var(--accent),var(--accent-2))"></div>
+            </div>
+            <span class="cl-badge">STEP ${idx + 1} OF ${steps.length}</span>
+            <h2 class="text-2xl font-bold mt-3">${current.title}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+              ${current.options.map(opt => `
+                <button data-action="select-onboarding" data-key="${current.key}" data-val="${escapeHtml(opt)}"
+                  class="p-4 rounded-xl border text-left text-sm font-medium transition ${selected === opt ? 'border-[var(--accent)] bg-[rgba(22,139,255,0.15)] text-[var(--text-main)]' : 'border-[var(--border-subtle)] bg-[var(--bg-main)] text-[var(--text-sec)] hover:border-[var(--accent)]'}">
+                  ${escapeHtml(opt)}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex items-center justify-between mt-7">
+              <button data-action="onboarding-prev" class="cl-btn-secondary text-sm" ${idx === 0 ? 'disabled' : ''}>Back</button>
+              <button data-action="onboarding-next" class="cl-btn-primary text-sm">
+                ${idx === steps.length - 1 ? 'Enter Workspace' : 'Continue'} <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Workspace Pages ---
+    function renderPageContent() {
+      const p = state.activePage;
+      const u = state.user;
+
+      if (p === 'overview') {
+        const unread = state.notifications.filter(n => !n.read).length;
+        const netFinance = state.financeEntries.reduce((acc, e) => acc + (e.kind === 'income' ? e.amount : -e.amount), 0);
+        return `
+          <div class="space-y-6">
+            <div class="cl-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4" style="background:linear-gradient(135deg, rgba(22,139,255,0.16), var(--bg-card) 60%);">
+              <div>
+                <span class="cl-badge">CREATOR WORKSPACE</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">Welcome back, ${escapeHtml(u.name)}.</h1>
+                <p class="text-sm text-[var(--text-sec)] mt-1">
+                  ${escapeHtml(u.platform || 'Multi-platform')} · ${escapeHtml(u.niche || 'Add your niche in Profile')}
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button data-nav="idealab" class="cl-btn-primary text-sm"><i data-lucide="lightbulb" class="w-4 h-4"></i> New Idea</button>
+                <button data-nav="planner" class="cl-btn-secondary text-sm"><i data-lucide="calendar-days" class="w-4 h-4"></i> Schedule Shoot</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="cl-card"><span class="text-xs text-[var(--text-sec)]">SAVED IDEAS</span><div class="text-2xl font-extrabold mt-1">${state.ideas.length}</div></div>
+              <div class="cl-card"><span class="text-xs text-[var(--text-sec)]">UPCOMING SHOOTS</span><div class="text-2xl font-extrabold mt-1">${state.shoots.length}</div></div>
+              <div class="cl-card"><span class="text-xs text-[var(--text-sec)]">OPEN TASKS</span><div class="text-2xl font-extrabold mt-1">${state.tasks.filter(t => t.status !== 'Done').length}</div></div>
+              <div class="cl-card"><span class="text-xs text-[var(--text-sec)]">NET FINANCE</span><div class="text-2xl font-extrabold mt-1">R${netFinance.toFixed(0)}</div></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div class="cl-card lg:col-span-2 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-bold text-lg">Quick-access tools</h2>
+                  <button data-nav="academy" class="text-xs text-[var(--accent-2)] font-semibold hover:underline">Open Academy</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${[
+                    { id: 'coach', title: 'AI Creator Coach', desc: 'Strategy chat & post stats', icon: 'bot' },
+                    { id: 'thumbnails', title: 'Thumbnail Studio', desc: '16:9 concept composer', icon: 'image-plus' },
+                    { id: 'retention', title: 'Hook & Retention', desc: 'Script & frame pacing check', icon: 'gauge' },
+                    { id: 'scripts', title: 'Script Studio', desc: 'Structured video outlines', icon: 'clapperboard' }
+                  ].map(tool => `
+                    <button data-nav="${tool.id}" class="p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-left flex items-start gap-3 transition">
+                      <div class="p-2 rounded-lg bg-[rgba(22,139,255,0.14)] text-[var(--accent-2)]"><i data-lucide="${tool.icon}" class="w-4 h-4"></i></div>
+                      <div><strong class="text-sm block">${tool.title}</strong><span class="text-xs text-[var(--text-sec)]">${tool.desc}</span></div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="cl-card space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-bold text-lg">Upcoming shoots</h2>
+                  <span class="text-xs text-[var(--text-sec)]">${unread} unread alerts</span>
+                </div>
+                ${state.shoots.length
+                  ? state.shoots.slice(0, 4).map(s => `
+                    <div class="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
+                      <strong class="text-sm block">${escapeHtml(s.title)}</strong>
+                      <span class="text-xs text-[var(--text-sec)]">${escapeHtml(s.date)} · ${escapeHtml(s.time)} · ${escapeHtml(s.platform)}</span>
+                    </div>
+                  `).join('')
+                  : `<p class="text-sm text-[var(--text-sec)]">No shoots scheduled yet. Add one in Content Planner.</p>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'idealab') {
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between gap-4">
+              <div><span class="cl-badge">IDEA LAB</span><h2 class="text-2xl font-bold mt-1">Generate &amp; save video concepts</h2><p class="text-sm text-[var(--text-sec)]">Built-in structured angle generator. Connect a live AI backend in production for custom LLM output.</p></div>
+              <i data-lucide="lightbulb" class="w-7 h-7 text-[var(--accent-2)] shrink-0"></i>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <form id="idealab-form" class="cl-card space-y-4">
+                <div><label class="text-xs font-semibold text-[var(--text-sec)]">Niche / Topic</label><input id="idea-niche" class="cl-input mt-1" placeholder="e.g. Budget smartphone filming" value="${escapeHtml(u.niche || '')}" required /></div>
+                <div><label class="text-xs font-semibold text-[var(--text-sec)]">Platform</label><select id="idea-platform" class="cl-select mt-1"><option>TikTok</option><option>YouTube</option><option>YouTube Shorts</option><option>Instagram Reels</option></select></div>
+                <div><label class="text-xs font-semibold text-[var(--text-sec)]">Angle</label><select id="idea-angle" class="cl-select mt-1"><option>Myth-busting</option><option>7-day challenge</option><option>Beginner tutorial</option><option>Behind the scenes</option></select></div>
+                <button type="submit" class="cl-btn-primary w-full"><i data-lucide="sparkles" class="w-4 h-4"></i> Generate 3 Ideas</button>
+              </form>
+              <div class="cl-card lg:col-span-2 space-y-3">
+                <h3 class="font-bold">Saved Ideas (${state.ideas.length})</h3>
+                ${state.ideas.length ? state.ideas.map(item => `
+                  <div class="p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <span class="text-[11px] font-semibold text-[var(--accent-2)]">${escapeHtml(item.platform)} · ${escapeHtml(item.angle)}</span>
+                      <strong class="block text-sm mt-0.5">${escapeHtml(item.title)}</strong>
+                      <p class="text-xs text-[var(--text-sec)] mt-0.5">Hook: ${escapeHtml(item.hook)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button data-action="idea-to-script" data-id="${item.id}" class="cl-btn-secondary text-xs py-1.5 px-2.5">Draft Script</button>
+                      <button data-action="delete-idea" data-id="${item.id}" aria-label="Delete idea" class="p-2 text-[var(--text-sec)] hover:text-[var(--danger)]"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                  </div>
+                `).join('') : `<p class="text-sm text-[var(--text-sec)]">No ideas generated yet. Enter a topic and click Generate.</p>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'scripts') {
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">SCRIPT STUDIO</span><h2 class="text-2xl font-bold mt-1">Turn topics into shootable scripts</h2></div>
+              <i data-lucide="clapperboard" class="w-7 h-7 text-[var(--accent-2)]"></i>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <form id="script-form" class="cl-card space-y-4">
+                <div><label class="text-xs font-semibold text-[var(--text-sec)]">Video Topic</label><input id="script-topic" class="cl-input mt-1" placeholder="e.g. 3 lighting mistakes ruining your talking-head videos" required /></div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div><label class="text-xs font-semibold text-[var(--text-sec)]">Platform</label><select id="script-platform" class="cl-select mt-1"><option>TikTok</option><option>YouTube</option><option>YouTube Shorts</option><option>Instagram Reels</option></select></div>
+                  <div><label class="text-xs font-semibold text-[var(--text-sec)]">Tone</label><select id="script-tone" class="cl-select mt-1"><option>Confident</option><option>Funny</option><option>Educational</option><option>Storytelling</option></select></div>
+                </div>
+                <button type="submit" class="cl-btn-primary w-full"><i data-lucide="wand-sparkles" class="w-4 h-4"></i> Build Script Draft</button>
+              </form>
+              <div class="cl-card space-y-3">
+                <h3 class="font-bold">Saved Scripts (${state.scripts.length})</h3>
+                ${state.scripts.length ? state.scripts.map(sc => `
+                  <div class="p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <strong class="text-sm">${escapeHtml(sc.topic)}</strong>
+                      <div class="flex gap-1.5">
+                        <button data-action="copy-script" data-id="${sc.id}" class="cl-btn-secondary text-xs py-1 px-2"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+                        <button data-action="delete-script" data-id="${sc.id}" class="p-1.5 text-[var(--text-sec)] hover:text-[var(--danger)]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </div>
+                    </div>
+                    <pre class="text-xs text-[var(--text-sec)] whitespace-pre-wrap font-sans leading-relaxed">${escapeHtml(sc.body)}</pre>
+                  </div>
+                `).join('') : `<p class="text-sm text-[var(--text-sec)]">No scripts saved yet.</p>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'captions') {
+        const latestCaption = state._lastCaption || null;
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">CAPTION LAB</span><h2 class="text-2xl font-bold mt-1">Captions &amp; hashtags tailored to your platform</h2></div>
+              <i data-lucide="message-square-text" class="w-7 h-7 text-[var(--accent-2)]"></i>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <form id="caption-form" class="cl-card space-y-4">
+                <div><label class="text-xs font-semibold text-[var(--text-sec)]">What is your post about?</label><textarea id="cap-topic" rows="4" class="cl-textarea mt-1" placeholder="e.g. Behind the scenes of editing my first YouTube documentary in 48 hours." required></textarea></div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div><label class="text-xs font-semibold text-[var(--text-sec)]">Platform</label><select id="cap-platform" class="cl-select mt-1"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option><option>YouTube</option></select></div>
+                  <div><label class="text-xs font-semibold text-[var(--text-sec)]">Voice</label><select id="cap-tone" class="cl-select mt-1"><option>Engaging</option><option>Minimal</option><option>Playful</option><option>Educational</option></select></div>
+                </div>
+                <button type="submit" class="cl-btn-primary w-full">Draft Caption &amp; Hashtags</button>
+              </form>
+              <div class="cl-card space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold">Generated Caption</h3>
+                  ${latestCaption ? `<button data-action="copy-caption" class="cl-btn-secondary text-xs py-1 px-2.5"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy</button>` : ''}
+                </div>
+                ${latestCaption ? `<pre class="text-sm whitespace-pre-wrap font-sans leading-relaxed p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">${escapeHtml(latestCaption)}</pre>` : `<p class="text-sm text-[var(--text-sec)]">Enter your post summary to generate a ready-to-paste caption.</p>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'planner') {
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">CONTENT PLANNER</span><h2 class="text-2xl font-bold mt-1">Tasks &amp; Video Shoot Calendar</h2></div>
+              <i data-lucide="calendar-days" class="w-7 h-7 text-[var(--accent-2)]"></i>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Tasks -->
+              <div class="cl-card space-y-4">
+                <h3 class="font-bold text-lg">Production Tasks</h3>
+                <form id="task-form" class="flex flex-col sm:flex-row gap-2">
+                  <input id="task-title" class="cl-input flex-1" placeholder="Add a content task…" required />
+                  <input id="task-due" type="date" class="cl-input sm:w-40" value="${new Date().toISOString().slice(0, 10)}" />
+                  <button type="submit" class="cl-btn-primary shrink-0"><i data-lucide="plus" class="w-4 h-4"></i> Add</button>
+                </form>
+                <div class="space-y-2">
+                  ${state.tasks.map(t => `
+                    <div class="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex items-center justify-between gap-3">
+                      <button data-action="toggle-task" data-id="${t.id}" class="flex items-center gap-2.5 text-left flex-1">
+                        <span class="w-5 h-5 rounded-md border flex items-center justify-center ${t.status === 'Done' ? 'bg-[var(--accent)] border-[var(--accent)] text-white' : 'border-[var(--border-subtle)]'}">
+                          ${t.status === 'Done' ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                        </span>
+                        <span class="text-sm ${t.status === 'Done' ? 'line-through text-[var(--text-sec)]' : ''}">${escapeHtml(t.title)}</span>
+                      </button>
+                      <span class="text-xs text-[var(--text-sec)]">${escapeHtml(t.due)}</span>
+                      <button data-action="delete-task" data-id="${t.id}" class="text-[var(--text-sec)] hover:text-[var(--danger)]"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <!-- Video Shoot Calendar -->
+              <div class="cl-card space-y-4">
+                <h3 class="font-bold text-lg">Schedule Video Shoot</h3>
+                <form id="shoot-form" class="space-y-3">
+                  <input id="shoot-title" class="cl-input" placeholder="Shoot title (e.g. Episode 4 A-roll)" required />
+                  <div class="grid grid-cols-3 gap-2">
+                    <input id="shoot-date" type="date" class="cl-input" value="${new Date().toISOString().slice(0, 10)}" required />
+                    <input id="shoot-time" type="time" class="cl-input" value="15:00" required />
+                    <select id="shoot-platform" class="cl-select"><option>YouTube</option><option>TikTok</option><option>Instagram</option></select>
+                  </div>
+                  <button type="submit" class="cl-btn-primary w-full">Schedule Shoot &amp; Add Reminder</button>
+                </form>
+                <div class="space-y-2">
+                  ${state.shoots.map(s => `
+                    <div class="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex items-center justify-between gap-2">
+                      <div>
+                        <strong class="text-sm block">${escapeHtml(s.title)}</strong>
+                        <span class="text-xs text-[var(--text-sec)]">${escapeHtml(s.date)} at ${escapeHtml(s.time)} · ${escapeHtml(s.platform)}</span>
+                      </div>
+                      <button data-action="delete-shoot" data-id="${s.id}" class="text-[var(--text-sec)] hover:text-[var(--danger)]"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'coach') {
+        const totals = state.coachStats.reduce((a, b) => ({ views: a.views + b.views, likes: a.likes + b.likes, comments: a.comments + b.comments }), { views: 0, likes: 0, comments: 0 });
+        const eng = totals.views ? ((totals.likes + totals.comments) / totals.views * 100).toFixed(2) : '0.00';
+        const liveAi = Boolean(state.geminiApiKey);
+        return `
+          <div class="flex flex-col h-[calc(100vh-7.5rem)] max-w-4xl mx-auto">
+            <!-- Top Chat Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)] shrink-0">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#080B12;">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <strong class="text-sm sm:text-base">CreatorLab AI</strong>
+                    <span class="cl-badge" style="${liveAi ? 'border-color:#10B981;color:#34D399;background:rgba(16,185,129,0.14);' : ''}">${liveAi ? 'LIVE GEMINI' : 'LOCAL CHAT'}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button data-action="toggle-coach-stats" class="cl-btn-secondary text-xs py-1.5 px-2.5"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Stats (${state.coachStats.length})</button>
+                <button data-action="toggle-ai-config" class="cl-btn-secondary text-xs py-1.5 px-2.5"><i data-lucide="key-round" class="w-3.5 h-3.5"></i> ${liveAi ? 'Gemini Connected' : 'Connect Gemini'}</button>
+                <button data-action="clear-coach-chat" class="cl-btn-secondary text-xs py-1.5 px-2.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i> New Chat</button>
+              </div>
+            </div>
+
+            ${state._showAiConfig ? `
+              <form id="ai-key-form" class="cl-card mt-3 space-y-2.5 border-[var(--accent)] shrink-0">
+                <div class="flex items-center justify-between">
+                  <strong class="text-xs sm:text-sm">Connect Google Gemini API for full open-ended AI chat</strong>
+                  <button type="button" data-action="toggle-ai-config" class="text-xs text-[var(--text-sec)]">Close</button>
+                </div>
+                <p class="text-xs text-[var(--text-sec)]">Paste a Gemini API key (stored only in your browser) to talk to Gemini 2.5 Flash on any topic.</p>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="gemini-key-input" type="password" class="cl-input flex-1 text-xs" placeholder="AIza..." value="${escapeHtml(state.geminiApiKey || '')}" />
+                  <button type="submit" class="cl-btn-primary text-xs shrink-0">Save Key</button>
+                  ${liveAi ? `<button type="button" data-action="remove-ai-key" class="cl-btn-secondary text-xs text-[var(--danger)] shrink-0">Disconnect</button>` : ''}
+                </div>
+              </form>
+            ` : ''}
+
+            ${state._showCoachStats ? `
+              <div class="cl-card mt-3 space-y-3 shrink-0">
+                <div class="flex items-center justify-between">
+                  <strong class="text-sm">Your Logged Post Stats · ${totals.views.toLocaleString()} views · ${eng}% like rate</strong>
+                  <button type="button" data-action="toggle-coach-stats" class="text-xs text-[var(--text-sec)]">Close</button>
+                </div>
+                <form id="stat-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                  <input id="stat-title" class="cl-input text-xs sm:col-span-2" placeholder="Post title" required />
+                  <input id="stat-views" type="number" min="0" class="cl-input text-xs" placeholder="Views" required />
+                  <div class="flex gap-2">
+                    <input id="stat-likes" type="number" min="0" class="cl-input text-xs" placeholder="Likes" />
+                    <button type="submit" class="cl-btn-primary text-xs px-3 shrink-0">Add</button>
+                  </div>
+                </form>
+                ${state.coachStats.length ? `<div class="flex flex-wrap gap-2">${state.coachStats.slice(0, 6).map(st => `<span class="text-xs px-2.5 py-1 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] flex items-center gap-2">${escapeHtml(st.title)}: <b>${st.views.toLocaleString()}</b> <button data-action="delete-stat" data-id="${st.id}" class="text-[var(--text-sec)] hover:text-[var(--danger)]">×</button></span>`).join('')}</div>` : ''}
+              </div>
+            ` : ''}
+
+            <!-- Full-Screen Chat Stream -->
+            <div id="coach-chat-scroll" class="flex-1 overflow-y-auto cl-scrollbar py-5 space-y-5 pr-1">
+              ${state.coachMessages.map(m => m.role === 'user' ? `
+                <div class="flex justify-end">
+                  <div class="max-w-[82%] sm:max-w-[70%] rounded-2xl rounded-br-sm px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)]">${escapeHtml(m.content)}</div>
+                </div>
+              ` : `
+                <div class="flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg shrink-0 mt-0.5 flex items-center justify-center" style="background:rgba(22,139,255,0.16);color:var(--accent-2);">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  </div>
+                  <div class="flex-1 text-sm leading-relaxed whitespace-pre-wrap text-[var(--text-main)] pt-0.5">${escapeHtml(m.content)}</div>
+                </div>
+              `).join('')}
+              ${state._coachBusy ? `
+                <div class="flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center" style="background:rgba(22,139,255,0.16);color:var(--accent-2);">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  </div>
+                  <div class="rounded-2xl px-4 py-3 bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center gap-1.5" aria-label="AI is typing">
+                    <span class="cl-typing-dot"></span><span class="cl-typing-dot"></span><span class="cl-typing-dot"></span>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Sticky Bottom Composer -->
+            <div class="pt-3 border-t border-[var(--border-subtle)] shrink-0 space-y-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${['Hey, how should I start my channel?', 'Give me 3 video ideas', 'Help me write a hook', 'Review my stats'].map(prompt => `
+                  <button type="button" data-action="coach-quick" data-prompt="${escapeHtml(prompt)}" class="text-[11px] px-2.5 py-1 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-sec)] hover:border-[var(--accent)] hover:text-[var(--text-main)] transition">${escapeHtml(prompt)}</button>
+                `).join('')}
+              </div>
+              <form id="coach-form" class="flex items-center gap-2 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl p-2 focus-within:border-[var(--accent)]">
+                <input id="coach-input" class="flex-1 bg-transparent px-3 py-2 text-sm text-[var(--text-main)] outline-none" placeholder="Ask CreatorLab AI anything…" required ${state._coachBusy ? 'disabled' : ''} />
+                <button type="submit" class="cl-btn-primary rounded-xl px-4 py-2" ${state._coachBusy ? 'disabled' : ''} aria-label="Send message"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'thumbnails') {
+        const refs = state._thumbRefs || [];
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">THUMBNAIL STUDIO</span><h2 class="text-2xl font-bold mt-1">16:9 Thumbnail Concept Composer</h2><p class="text-xs text-[var(--text-sec)] mt-1">Preview mode renders an instant 16:9 HTML5 Canvas layout locally. Connect your backend image API for generative AI renders.</p></div>
+              <i data-lucide="image-plus" class="w-7 h-7 text-[var(--accent-2)]"></i>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <form id="thumb-form" class="cl-card space-y-3.5">
+                <div><label class="text-xs font-semibold text-[var(--text-sec)]">Video Topic</label><input id="thumb-topic" class="cl-input mt-1" placeholder="e.g. I built a creator studio for R2,500" value="${escapeHtml(state._thumbTopic || '')}" required /></div>
+                <div><label class="text-xs font-semibold text-[var(--text-sec)]">Overlay Text (optional)</label><input id="thumb-text" class="cl-input mt-1" maxlength="36" placeholder="e.g. R2,500 STUDIO?!" value="${escapeHtml(state._thumbText || '')}" /></div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div><label class="text-xs font-semibold text-[var(--text-sec)]">Style</label><select id="thumb-style" class="cl-select mt-1"><option>Electric Neon</option><option>Bold High-Contrast</option><option>Cinematic Dark</option><option>Clean Minimal</option></select></div>
+                  <div><label class="text-xs font-semibold text-[var(--text-sec)]">Mood</label><select id="thumb-mood" class="cl-select mt-1"><option>Exciting</option><option>Mysterious</option><option>Surprising</option><option>Informative</option></select></div>
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-[var(--text-sec)] block mb-1">Reference Image (optional, local only)</label>
+                  <input id="thumb-ref-input" type="file" accept="image/*" class="text-xs text-[var(--text-sec)]" />
+                  ${refs.length ? `<div class="mt-2 flex gap-2 items-center"><img src="${refs[0]}" alt="Reference" class="w-16 h-10 object-cover rounded border border-[var(--border-subtle)]"/><button type="button" data-action="clear-thumb-ref" class="text-xs text-[var(--danger)]">Remove</button></div>` : ''}
+                </div>
+                <button type="submit" class="cl-btn-primary w-full"><i data-lucide="wand-sparkles" class="w-4 h-4"></i> Render 16:9 Concept</button>
+              </form>
+              <div class="cl-card space-y-3">
+                <div class="flex items-center justify-between"><strong class="text-sm">16:9 PREVIEW</strong><button data-action="download-thumb" class="cl-btn-secondary text-xs py-1.5 px-3"><i data-lucide="download" class="w-3.5 h-3.5"></i> Download PNG</button></div>
+                <canvas id="thumb-canvas" width="1280" height="720" class="w-full h-auto rounded-xl border border-[var(--border-subtle)] bg-[#080B12]"></canvas>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'retention') {
+        const res = state._retentionResult || null;
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">HOOK &amp; RETENTION ANALYZER</span><h2 class="text-2xl font-bold mt-1">Audit your opening hook, pacing &amp; CTA</h2><p class="text-xs text-[var(--text-sec)] mt-1">Scores are editorial estimates, not guaranteed view predictions. Video sampling checks visual keyframes only (no audio analysis).</p></div>
+              <i data-lucide="gauge" class="w-7 h-7 text-[var(--accent-2)]"></i>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <form id="retention-form" class="cl-card space-y-4">
+                <div><label class="text-xs font-semibold text-[var(--text-sec)]">Script or Transcript</label><textarea id="ret-script" rows="6" class="cl-textarea mt-1" placeholder="0:00 — Stop scrolling if you edit on your phone...&#10;0:08 — Here is the exact timeline trick...&#10;0:35 — Comment 'EDIT' for the preset...">${escapeHtml(state._retScript || '')}</textarea></div>
+                <div><label class="text-xs font-semibold text-[var(--text-sec)] block mb-1">Optional Rough-Cut Video (samples up to 3 frames locally)</label><input id="ret-video" type="file" accept="video/*" class="text-xs text-[var(--text-sec)]" /></div>
+                <button type="submit" class="cl-btn-primary w-full"><i data-lucide="sparkles" class="w-4 h-4"></i> Analyse Hook &amp; Retention</button>
+              </form>
+              <div class="cl-card space-y-4">
+                <h3 class="font-bold">Editorial Retention Report</h3>
+                ${res ? `
+                  <div class="grid grid-cols-4 gap-2 text-center">
+                    <div class="p-3 rounded-xl bg-[var(--bg-main)]"><strong class="text-xl text-[var(--accent-2)]">${res.overall}</strong><span class="block text-[11px] text-[var(--text-sec)]">OVERALL</span></div>
+                    <div class="p-3 rounded-xl bg-[var(--bg-main)]"><strong class="text-xl">${res.hook}</strong><span class="block text-[11px] text-[var(--text-sec)]">HOOK</span></div>
+                    <div class="p-3 rounded-xl bg-[var(--bg-main)]"><strong class="text-xl">${res.pacing}</strong><span class="block text-[11px] text-[var(--text-sec)]">PACING</span></div>
+                    <div class="p-3 rounded-xl bg-[var(--bg-main)]"><strong class="text-xl">${res.cta}</strong><span class="block text-[11px] text-[var(--text-sec)]">CTA</span></div>
+                  </div>
+                  <div class="text-sm space-y-2">
+                    <p><strong>Opening:</strong> <span class="text-[var(--text-sec)]">${escapeHtml(res.openingFeedback)}</span></p>
+                    <p><strong>Pacing:</strong> <span class="text-[var(--text-sec)]">${escapeHtml(res.pacingFeedback)}</span></p>
+                    <p><strong>CTA:</strong> <span class="text-[var(--text-sec)]">${escapeHtml(res.ctaFeedback)}</span></p>
+                    <div class="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
+                      <span class="text-xs font-bold text-[var(--accent-2)]">SUGGESTED OPENING</span>
+                      <p class="text-xs mt-1">${escapeHtml(res.rewrittenHook)}</p>
+                    </div>
+                  </div>
+                ` : `<p class="text-sm text-[var(--text-sec)]">Paste a script or select a rough cut to receive editorial pacing and hook feedback.</p>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'repurposer' || p === 'assistant') {
+        const isRep = p === 'repurposer';
+        const out = isRep ? state._repurposeOut : state._assistantOut;
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">${isRep ? 'CONTENT REPURPOSER' : 'AI ASSISTANT'}</span><h2 class="text-2xl font-bold mt-1">${isRep ? 'Reshape one idea across platforms' : 'Generate a full content starter pack'}</h2></div>
+              <i data-lucide="${isRep ? 'repeat-2' : 'wand-sparkles'}" class="w-7 h-7 text-[var(--accent-2)]"></i>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <form id="${isRep ? 'repurpose-form' : 'assistant-form'}" class="cl-card space-y-4">
+                <div><label class="text-xs font-semibold text-[var(--text-sec)]">${isRep ? 'Source idea or transcript' : 'Describe your video'}</label><textarea id="suite-input" rows="5" class="cl-textarea mt-1" placeholder="Describe your video concept, key points, or paste a transcript…" required></textarea></div>
+                <div><label class="text-xs font-semibold text-[var(--text-sec)]">Primary Platform</label><select id="suite-platform" class="cl-select mt-1"><option>TikTok</option><option>YouTube</option><option>YouTube Shorts</option><option>Instagram Reels</option></select></div>
+                <button type="submit" class="cl-btn-primary w-full">${isRep ? 'Generate Multi-Platform Pack' : 'Build Starter Pack'}</button>
+              </form>
+              <div class="cl-card space-y-3">
+                <div class="flex items-center justify-between"><h3 class="font-bold">Output</h3>${out ? `<button data-action="copy-suite" class="cl-btn-secondary text-xs py-1 px-2.5"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy</button>` : ''}</div>
+                ${out ? `<pre class="text-xs whitespace-pre-wrap font-sans leading-relaxed p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">${escapeHtml(out)}</pre>` : `<p class="text-sm text-[var(--text-sec)]">Submit your brief to generate a structured pack.</p>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'finance') {
+        const inc = state.financeEntries.filter(e => e.kind === 'income').reduce((s, e) => s + e.amount, 0);
+        const exp = state.financeEntries.filter(e => e.kind === 'expense').reduce((s, e) => s + e.amount, 0);
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">CREATOR FINANCE TRACKER</span><h2 class="text-2xl font-bold mt-1">Private income &amp; expense ledger (ZAR)</h2><p class="text-xs text-[var(--text-sec)] mt-1">Record-keeping only — CreatorLab does not connect to banks or move money.</p></div>
+              <i data-lucide="wallet" class="w-7 h-7 text-[var(--accent-2)]"></i>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="cl-card"><span class="text-xs text-[var(--text-sec)]">TOTAL INCOME</span><strong class="text-2xl block mt-1 text-[var(--success)]">R${inc.toFixed(2)}</strong></div>
+              <div class="cl-card"><span class="text-xs text-[var(--text-sec)]">TOTAL EXPENSES</span><strong class="text-2xl block mt-1 text-[var(--danger)]">R${exp.toFixed(2)}</strong></div>
+              <div class="cl-card"><span class="text-xs text-[var(--text-sec)]">NET BALANCE</span><strong class="text-2xl block mt-1">R${(inc - exp).toFixed(2)}</strong></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <form id="finance-form" class="cl-card space-y-3">
+                <select id="fin-kind" class="cl-select"><option value="income">Income (+)</option><option value="expense">Expense (-)</option></select>
+                <input id="fin-title" class="cl-input" placeholder="Description (e.g. Brand sponsorship)" required />
+                <input id="fin-amount" type="number" step="0.01" min="0.01" class="cl-input" placeholder="Amount in ZAR" required />
+                <input id="fin-date" type="date" class="cl-input" value="${new Date().toISOString().slice(0, 10)}" />
+                <button type="submit" class="cl-btn-primary w-full">Save Entry</button>
+              </form>
+              <div class="cl-card lg:col-span-2 space-y-4">
+                <div class="relative h-56"><canvas id="finance-chart"></canvas></div>
+                <div class="space-y-2 max-h-56 overflow-y-auto cl-scrollbar">
+                  ${state.financeEntries.map(e => `
+                    <div class="p-2.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex items-center justify-between text-sm">
+                      <div><strong>${escapeHtml(e.title)}</strong> <span class="text-xs text-[var(--text-sec)]">· ${escapeHtml(e.date)}</span></div>
+                      <div class="flex items-center gap-3">
+                        <strong class="${e.kind === 'income' ? 'text-[var(--success)]' : 'text-[var(--danger)]'}">${e.kind === 'income' ? '+' : '-'}R${e.amount.toFixed(2)}</strong>
+                        <button data-action="delete-finance" data-id="${e.id}" class="text-[var(--text-sec)] hover:text-[var(--danger)]"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                      </div>
+                    </div>
+                  `).join('') || `<p class="text-sm text-[var(--text-sec)]">No entries yet.</p>`}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'collab') {
+        const activeProj = state.collabProjects.find(pr => pr.id === state.activeCollabId) || state.collabProjects[0] || null;
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">COLLABORATION WORKSPACE</span><h2 class="text-2xl font-bold mt-1">Shared project boards &amp; invite codes</h2></div>
+              <i data-lucide="handshake" class="w-7 h-7 text-[var(--accent-2)]"></i>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <form id="collab-create-form" class="cl-card flex gap-2">
+                <input id="collab-title" class="cl-input flex-1" placeholder="New project name…" required />
+                <button type="submit" class="cl-btn-primary shrink-0">Create</button>
+              </form>
+              <form id="collab-join-form" class="cl-card flex gap-2">
+                <input id="collab-code" class="cl-input flex-1 uppercase" maxlength="8" placeholder="8-char invite code (e.g. 4A9F2C1E)" required />
+                <button type="submit" class="cl-btn-secondary shrink-0">Join</button>
+              </form>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${state.collabProjects.map(pr => `
+                <button data-action="select-collab" data-id="${pr.id}" class="${activeProj && activeProj.id === pr.id ? 'cl-btn-primary' : 'cl-btn-secondary'} text-xs">${escapeHtml(pr.title)}</button>
+              `).join('')}
+            </div>
+            ${activeProj ? `
+              <div class="cl-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div><h3 class="font-bold text-lg">${escapeHtml(activeProj.title)}</h3><span class="text-xs text-[var(--text-sec)]">Invite Code: <strong class="text-[var(--accent-2)]">${escapeHtml(activeProj.inviteCode)}</strong></span></div>
+                  <button data-action="copy-invite" data-code="${escapeHtml(activeProj.inviteCode)}" class="cl-btn-secondary text-xs"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Code</button>
+                </div>
+                <form id="collab-item-form" class="flex flex-col sm:flex-row gap-2">
+                  <select id="collab-kind" class="cl-select sm:w-36"><option>Idea</option><option>Script note</option><option>Task</option></select>
+                  <input id="collab-content" class="cl-input flex-1" placeholder="Share an update to this board…" required />
+                  <button type="submit" class="cl-btn-primary shrink-0">Post</button>
+                </form>
+                <div class="space-y-2">
+                  ${activeProj.items.map(it => `
+                    <div class="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
+                      <div class="flex items-center justify-between text-xs mb-1"><strong>${escapeHtml(it.author)}</strong><span class="cl-badge">${escapeHtml(it.kind)}</span></div>
+                      <p class="text-sm text-[var(--text-sec)]">${escapeHtml(it.content)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      if (p === 'community') {
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">CREATOR COMMUNITY</span><h2 class="text-2xl font-bold mt-1">Share wins, ask feedback &amp; connect</h2></div>
+              <i data-lucide="users" class="w-7 h-7 text-[var(--accent-2)]"></i>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <form id="community-form" class="cl-card space-y-3 h-fit">
+                <h3 class="font-bold">Create a post</h3>
+                <textarea id="comm-text" rows="4" maxlength="600" class="cl-textarea" placeholder="What are you working on?" required></textarea>
+                <select id="comm-cat" class="cl-select"><option>Feedback wanted</option><option>Creator win</option><option>Question</option><option>Tips and workflow</option></select>
+                <button type="submit" class="cl-btn-primary w-full">Publish Post</button>
+              </form>
+              <div class="lg:col-span-2 space-y-4">
+                ${state.communityPosts.map(post => {
+                  const isMine = post.username === u.username;
+                  return `
+                  <article class="cl-card space-y-3">
+                    <div class="flex items-center justify-between text-xs text-[var(--text-sec)]">
+                      <button data-action="view-public-profile" data-username="${escapeHtml(post.username)}" class="flex items-center gap-2 font-semibold text-[var(--text-main)] hover:text-[var(--accent-2)]">
+                        <span class="w-7 h-7 rounded-full bg-[rgba(22,139,255,0.2)] flex items-center justify-center text-xs font-bold">${escapeHtml(post.authorName.slice(0, 1).toUpperCase())}</span>
+                        <span>${escapeHtml(post.authorName)}</span>
+                        ${post.verifiedOwner ? `<span class="cl-badge">CREATORLAB VERIFIED</span>` : ''}
+                      </button>
+                      <span>${escapeHtml(post.category)}</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">${escapeHtml(post.text)}</p>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
+                      <div class="flex items-center gap-2">
+                        <button data-action="react-post" data-id="${post.id}" data-reaction="like" class="cl-btn-secondary py-1 px-2.5 text-xs ${post.myReaction === 'like' ? 'border-[var(--accent)] text-[var(--accent-2)]' : ''}">
+                          <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i> ${post.likes}
+                        </button>
+                        <button data-action="react-post" data-id="${post.id}" data-reaction="dislike" class="cl-btn-secondary py-1 px-2.5 text-xs ${post.myReaction === 'dislike' ? 'border-[var(--danger)] text-[var(--danger)]' : ''}">
+                          <i data-lucide="thumbs-down" class="w-3.5 h-3.5"></i> ${post.dislikes}
+                        </button>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        ${isMine ? `<button data-action="delete-post" data-id="${post.id}" class="text-[var(--danger)] hover:underline">Delete</button>` : `<button data-action="report-post" data-id="${post.id}" class="text-[var(--text-sec)] hover:text-[var(--warn)]">Report</button>`}
+                      </div>
+                    </div>
+                    <!-- Comments -->
+                    <div class="pt-2 space-y-2">
+                      ${post.comments.filter(c => !c.parentId).map(c => renderCommentTree(post.id, c, post.comments)).join('')}
+                      <form class="comment-form flex gap-2 mt-2" data-post-id="${post.id}">
+                        <input class="cl-input text-xs py-1.5" placeholder="Write a comment…" required />
+                        <button type="submit" class="cl-btn-secondary text-xs py-1.5 px-3">Reply</button>
+                      </form>
+                    </div>
+                  </article>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'profile') {
+        const myPosts = state.communityPosts.filter(pt => pt.username === u.username);
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-[rgba(22,139,255,0.2)] flex items-center justify-center text-2xl font-bold overflow-hidden">
+                  ${u.avatarUrl ? `<img src="${u.avatarUrl}" alt="Avatar" class="w-full h-full object-cover"/>` : escapeHtml(u.name.slice(0, 1).toUpperCase())}
+                </div>
+                <div>
+                  <h2 class="text-xl font-bold flex items-center gap-2">${escapeHtml(u.name)} ${u.verifiedOwner ? '<span class="cl-badge">CREATORLAB VERIFIED</span>' : ''}</h2>
+                  <p class="text-xs text-[var(--text-sec)]">@${escapeHtml(u.username)} · ${escapeHtml(u.platform || 'Platform unset')}</p>
+                </div>
+              </div>
+              <button data-action="view-public-profile" data-username="${escapeHtml(u.username)}" class="cl-btn-secondary text-xs">Preview Public Profile</button>
+            </div>
+            <form id="profile-form" class="cl-card grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="text-xs font-semibold text-[var(--text-sec)]">Display Name</label><input id="prof-name" class="cl-input mt-1" value="${escapeHtml(u.name)}" required /></div>
+              <div><label class="text-xs font-semibold text-[var(--text-sec)]">Username</label><input id="prof-username" class="cl-input mt-1" value="${escapeHtml(u.username)}" required /></div>
+              <div><label class="text-xs font-semibold text-[var(--text-sec)]">Primary Platform</label><select id="prof-platform" class="cl-select mt-1">${['YouTube','TikTok','Instagram','Multiple platforms'].map(pl => `<option ${u.platform === pl ? 'selected' : ''}>${pl}</option>`).join('')}</select></div>
+              <div><label class="text-xs font-semibold text-[var(--text-sec)]">Content Niche</label><input id="prof-niche" class="cl-input mt-1" value="${escapeHtml(u.niche || '')}" placeholder="e.g. Tech & Editing" /></div>
+              <div class="sm:col-span-2"><label class="text-xs font-semibold text-[var(--text-sec)]">Bio</label><textarea id="prof-bio" rows="3" class="cl-textarea mt-1" placeholder="Tell creators what you make…">${escapeHtml(u.bio || '')}</textarea></div>
+              <div class="sm:col-span-2 flex justify-end"><button type="submit" class="cl-btn-primary">Save Profile</button></div>
+            </form>
+            <div class="cl-card">
+              <h3 class="font-bold mb-2">Your Community Posts (${myPosts.length})</h3>
+              ${myPosts.length ? myPosts.map(mp => `<p class="text-sm text-[var(--text-sec)] py-1.5 border-b border-[var(--border-subtle)]">${escapeHtml(mp.text)}</p>`).join('') : `<p class="text-sm text-[var(--text-sec)]">Posts you publish in Creator Community appear here.</p>`}
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'store') {
+        const st = state.store;
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">CREATOR STORE</span><h2 class="text-2xl font-bold mt-1">Public link-in-bio &amp; ZAR product catalogue</h2><p class="text-xs text-[var(--text-sec)] mt-1">Catalogue preview only — checkout and digital delivery are not integrated yet.</p></div>
+              <button data-action="preview-store" class="cl-btn-secondary text-xs">Open Public Preview</button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <form id="store-form" class="cl-card space-y-3">
+                <input id="store-name" class="cl-input" placeholder="Store display name" value="${escapeHtml(st.displayName || u.name)}" required />
+                <input id="store-slug" class="cl-input" placeholder="store-username" value="${escapeHtml(st.slug || u.username)}" required />
+                <textarea id="store-bio" rows="2" class="cl-textarea" placeholder="Short store bio">${escapeHtml(st.bio)}</textarea>
+                <button type="submit" class="cl-btn-primary w-full">Save Store Identity</button>
+              </form>
+              <form id="store-product-form" class="cl-card space-y-3">
+                <h3 class="font-bold">Add Digital Product (ZAR)</h3>
+                <input id="prod-title" class="cl-input" placeholder="Product name (e.g. LUTs Pack)" required />
+                <input id="prod-price" type="number" min="0" step="0.01" class="cl-input" placeholder="Price in ZAR (0 for Free)" required />
+                <input id="prod-desc" class="cl-input" placeholder="Short description" required />
+                <button type="submit" class="cl-btn-secondary w-full">Add to Catalogue</button>
+              </form>
+            </div>
+            <div class="cl-card space-y-2">
+              <h3 class="font-bold">Catalogue Items (${st.products.length})</h3>
+              ${st.products.map(pr => `
+                <div class="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex items-center justify-between">
+                  <div><strong class="text-sm">${escapeHtml(pr.title)}</strong> <span class="cl-badge ml-2">${pr.price > 0 ? 'R' + pr.price.toFixed(2) : 'Free'}</span><p class="text-xs text-[var(--text-sec)] mt-0.5">${escapeHtml(pr.description)}</p></div>
+                  <button data-action="delete-product" data-id="${pr.id}" class="text-[var(--text-sec)] hover:text-[var(--danger)]"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              `).join('') || `<p class="text-sm text-[var(--text-sec)]">No products added yet.</p>`}
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'settings') {
+        return `
+          <div class="space-y-6">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">SETTINGS</span><h2 class="text-2xl font-bold mt-1">Theme, sound &amp; workspace preferences</h2></div>
+              <i data-lucide="settings" class="w-7 h-7 text-[var(--accent-2)]"></i>
+            </div>
+            <div class="cl-card grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-[var(--text-sec)]">Theme</label>
+                <select id="set-theme" class="cl-select mt-1">
+                  <option value="dark" ${state.settings.theme === 'dark' ? 'selected' : ''}>Dark (Default)</option>
+                  <option value="light" ${state.settings.theme === 'light' ? 'selected' : ''}>Light</option>
+                  <option value="warm" ${state.settings.theme === 'warm' ? 'selected' : ''}>Warm</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-[var(--text-sec)]">Neon Accent</label>
+                <select id="set-accent" class="cl-select mt-1">
+                  <option value="blue" ${state.settings.accent === 'blue' ? 'selected' : ''}>Electric Blue</option>
+                  <option value="purple" ${state.settings.accent === 'purple' ? 'selected' : ''}>Cyber Purple</option>
+                  <option value="cyan" ${state.settings.accent === 'cyan' ? 'selected' : ''}>Neon Cyan</option>
+                  <option value="emerald" ${state.settings.accent === 'emerald' ? 'selected' : ''}>Emerald</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-[var(--text-sec)]">Density</label>
+                <select id="set-density" class="cl-select mt-1">
+                  <option value="comfortable" ${state.settings.density === 'comfortable' ? 'selected' : ''}>Comfortable</option>
+                  <option value="compact" ${state.settings.density === 'compact' ? 'selected' : ''}>Compact</option>
+                </select>
+              </div>
+            </div>
+            <div class="cl-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div><strong>Interface Sound Effects</strong><p class="text-xs text-[var(--text-sec)]">Subtle Web Audio tones for clicks, navigation &amp; confirmations.</p></div>
+              <div class="flex items-center gap-4">
+                <input id="set-volume" type="range" min="0" max="1" step="0.05" value="${Sound.volume}" class="w-28" />
+                <button data-action="toggle-sound" class="cl-btn-secondary text-xs">${Sound.enabled ? 'Sound ON' : 'Sound OFF'}</button>
+              </div>
+            </div>
+            <div class="cl-card flex flex-wrap items-center justify-between gap-3">
+              <div><strong class="text-[var(--danger)]">Reset Local Workspace</strong><p class="text-xs text-[var(--text-sec)]">Clear locally stored tasks, ideas and preferences.</p></div>
+              <button data-action="confirm-reset" class="cl-btn-secondary text-xs text-[var(--danger)]">Reset Data</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'notifications') {
+        return `
+          <div class="space-y-4">
+            <div class="cl-card flex items-center justify-between">
+              <div><span class="cl-badge">NOTIFICATIONS</span><h2 class="text-2xl font-bold mt-1">In-app workspace reminders</h2></div>
+              <button data-action="mark-all-read" class="cl-btn-secondary text-xs">Mark all read</button>
+            </div>
+            ${state.notifications.map(n => `
+              <div class="cl-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${n.read ? 'opacity-70' : 'border-[var(--accent)]'}">
+                <div>
+                  <div class="flex items-center gap-2"><strong>${escapeHtml(n.title)}</strong>${!n.read ? '<span class="cl-badge">NEW</span>' : ''}</div>
+                  <p class="text-sm text-[var(--text-sec)] mt-0.5">${escapeHtml(n.body)}</p>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                  <button data-nav="${n.page}" class="cl-btn-secondary text-xs">Open</button>
+                  <button data-action="delete-notif" data-id="${n.id}" class="text-[var(--text-sec)] hover:text-[var(--danger)] p-1.5"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+            `).join('') || `<div class="cl-card text-sm text-[var(--text-sec)]">All caught up!</div>`}
+          </div>
+        `;
+      }
+
+      if (p === 'academy') {
+        const lessons = [
+          { title: '1. Overview Dashboard', page: 'overview', desc: 'Track your real saved ideas, open tasks, scheduled shoots, and net creator balance in one view.' },
+          { title: '2. Idea Lab & Script Studio', page: 'idealab', desc: 'Generate structured video angles and turn any saved idea into a 4-part shootable script.' },
+          { title: '3. Content Planner', page: 'planner', desc: 'Manage production tasks and schedule video shoots with automatic in-app reminders.' },
+          { title: '4. AI Coach & Thumbnail Studio', page: 'coach', desc: 'Get strategy feedback grounded in your logged stats and compose 16:9 thumbnail concepts.' },
+          { title: '5. Community & Collaboration', page: 'community', desc: 'Exchange feedback with creators and collaborate on shared boards using invite codes.' }
+        ];
+        const l = lessons[state.academyStep] || lessons[0];
+        return `
+          <div class="cl-card max-w-2xl mx-auto p-6 sm:p-8 space-y-5">
+            <span class="cl-badge">CREATORLAB ACADEMY · ${state.academyStep + 1} / ${lessons.length}</span>
+            <h2 class="text-2xl font-bold">${l.title}</h2>
+            <p class="text-sm text-[var(--text-sec)] leading-relaxed">${l.desc}</p>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div class="flex gap-2">
+                <button data-action="academy-prev" class="cl-btn-secondary text-xs" ${state.academyStep === 0 ? 'disabled' : ''}>Previous</button>
+                <button data-action="academy-next" class="cl-btn-primary text-xs">${state.academyStep === lessons.length - 1 ? 'Restart' : 'Next Lesson'}</button>
+              </div>
+              <button data-nav="${l.page}" class="cl-btn-secondary text-xs">Open This Tool <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p === 'subscription') {
+        return `
+          <div class="space-y-6">
+            <div class="cl-card">
+              <span class="cl-badge">SUBSCRIPTION</span>
+              <h2 class="text-2xl font-bold mt-1">CreatorLab Plans</h2>
+              <p class="text-sm text-[var(--text-sec)] mt-1">Real payment processing is not connected. No charges or card collection occur here.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="cl-card space-y-3"><h3 class="text-xl font-bold">Free · R0/month</h3><p class="text-sm text-[var(--text-sec)]">Active on your account. Includes core planner, scripts, community, profile and store preview.</p><span class="cl-badge">ACTIVE PLAN</span></div>
+              <div class="cl-card space-y-3" style="border-color:var(--accent);"><h3 class="text-xl font-bold">CreatorLab Pro · R49/month</h3><p class="text-sm text-[var(--text-sec)]">Planned tier for higher AI quotas and expanded team collaboration once a payment provider is integrated.</p><span class="cl-badge">PAYMENT GATEWAY PENDING</span></div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Support Centre
+      return `
+        <div class="space-y-6">
+          <div class="cl-card"><span class="cl-badge">HELP &amp; SUPPORT</span><h2 class="text-2xl font-bold mt-1">Send a report or browse quick answers</h2></div>
+          <form id="support-form" class="cl-card space-y-3">
+            <select id="sup-cat" class="cl-select"><option>Bug report</option><option>Feature request</option><option>Navigation issue</option></select>
+            <textarea id="sup-msg" rows="3" class="cl-textarea" placeholder="Describe what happened…" required></textarea>
+            <button type="submit" class="cl-btn-primary">Submit Report</button>
+          </form>
+          <div class="cl-card space-y-2">
+            <h3 class="font-bold">Your Reports (${state.supportReports.length})</h3>
+            ${state.supportReports.map(r => `<div class="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm"><strong>${escapeHtml(r.category)}</strong> · <span class="text-xs text-[var(--accent-2)]">${escapeHtml(r.status)}</span><p class="text-xs text-[var(--text-sec)] mt-1">${escapeHtml(r.message)}</p></div>`).join('') || `<p class="text-sm text-[var(--text-sec)]">No reports submitted yet.</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCommentTree(postId, comment, allComments) {
+      const children = allComments.filter(c => c.parentId === comment.id);
+      return `
+        <div class="pl-3 border-l border-[var(--border-subtle)] space-y-1.5">
+          <div class="p-2.5 rounded-lg bg-[var(--bg-main)] text-xs">
+            <div class="flex items-center justify-between">
+              <strong class="text-[var(--text-main)]">${escapeHtml(comment.authorName)}</strong>
+              <span class="text-[11px] text-[var(--text-sec)]">@${escapeHtml(comment.username)}</span>
+            </div>
+            <p class="text-[var(--text-sec)] mt-1">${escapeHtml(comment.text)}</p>
+          </div>
+          ${children.map(ch => renderCommentTree(postId, ch, allComments)).join('')}
+        </div>
+      `;
+    }
+
+    // --- App Shell ---
+    function renderAppShell() {
+      const u = state.user;
+      return `
+        <div class="min-h-screen flex bg-[var(--bg-main)]">
+          <!-- Desktop Sidebar -->
+          <aside class="hidden lg:flex flex-col w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-sec)] h-screen sticky top-0">
+            <div class="h-16 px-4 flex items-center justify-between border-b border-[var(--border-subtle)]">
+              <button data-nav="overview" class="flex items-center gap-2 font-extrabold text-base">${logoSvg(28)} <span>creator<span style="color:var(--accent-2)">lab</span>.</span></button>
+            </div>
+            <nav class="flex-1 overflow-y-auto cl-scrollbar p-3 space-y-5">
+              ${NAV_GROUPS.map(g => `
+                <div>
+                  <div class="px-2.5 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--text-sec)]">${g.label}</div>
+                  <div class="space-y-0.5">
+                    ${g.items.map(it => {
+                      const b = it.badge ? it.badge() : 0;
+                      return `
+                        <button data-nav="${it.id}" class="cl-nav-item ${state.activePage === it.id ? 'active' : ''}">
+                          <i data-lucide="${it.icon}" class="w-4 h-4 shrink-0"></i>
+                          <span class="flex-1 truncate">${it.label}</span>
+                          ${b > 0 ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-[var(--accent)] text-white font-bold">${b}</span>` : ''}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </nav>
+            <div class="p-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
+              <button data-nav="profile" class="flex items-center gap-2 min-w-0 text-left">
+                <span class="w-8 h-8 rounded-lg bg-[rgba(22,139,255,0.2)] flex items-center justify-center font-bold text-xs shrink-0">${escapeHtml(u.name.slice(0, 1).toUpperCase())}</span>
+                <span class="truncate text-xs font-semibold">${escapeHtml(u.name)}</span>
+              </button>
+              <button data-action="sign-out" title="Sign out" class="p-2 text-[var(--text-sec)] hover:text-[var(--danger)]"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+            </div>
+          </aside>
+
+          <!-- Mobile Drawer -->
+          ${state.mobileMenuOpen ? `
+            <div class="fixed inset-0 z-50 lg:hidden bg-black/70" data-action="close-mobile-menu" data-backdrop="true">
+              <aside class="w-72 max-w-[85vw] h-full bg-[var(--bg-sec)] border-r border-[var(--border-subtle)] flex flex-col">
+                <div class="h-16 px-4 flex items-center justify-between border-b border-[var(--border-subtle)]">
+                  <span class="flex items-center gap-2 font-extrabold">${logoSvg(26)} creatorlab.</span>
+                  <button data-action="close-mobile-menu"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <nav class="flex-1 overflow-y-auto cl-scrollbar p-3 space-y-4">
+                  ${NAV_GROUPS.map(g => `
+                    <div>
+                      <div class="px-2.5 mb-1 text-[11px] font-bold uppercase text-[var(--text-sec)]">${g.label}</div>
+                      ${g.items.map(it => `<button data-nav="${it.id}" class="cl-nav-item ${state.activePage === it.id ? 'active' : ''}"><i data-lucide="${it.icon}" class="w-4 h-4"></i><span>${it.label}</span></button>`).join('')}
+                    </div>
+                  `).join('')}
+                </nav>
+                <div class="p-3 border-t border-[var(--border-subtle)]">
+                  <button data-action="sign-out" class="cl-btn-secondary w-full text-xs">Sign out</button>
+                </div>
+              </aside>
+            </div>
+          ` : ''}
+
+          <!-- Main Content -->
+          <div class="flex-1 min-w-0 flex flex-col">
+            <header class="h-16 px-4 sm:px-6 border-b border-[var(--border-subtle)] bg-[var(--bg-sec)] flex items-center justify-between gap-3 sticky top-0 z-30">
+              <div class="flex items-center gap-3">
+                <button data-action="open-mobile-menu" class="lg:hidden p-2 rounded-lg border border-[var(--border-subtle)]"><i data-lucide="menu" class="w-5 h-5"></i></button>
+                <span class="text-sm font-semibold">${escapeHtml((NAV_GROUPS.flatMap(g => g.items).find(i => i.id === state.activePage) || {}).label || state.activePage)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button data-action="toggle-sound" class="cl-btn-secondary text-xs py-1.5 px-2.5" title="Toggle interface sound">
+                  <i data-lucide="${Sound.enabled ? 'volume-2' : 'volume-x'}" class="w-4 h-4"></i>
+                </button>
+                <button data-nav="notifications" class="cl-btn-secondary text-xs py-1.5 px-2.5 relative">
+                  <i data-lucide="bell" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </header>
+            <main class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
+              ${renderPageContent()}
+            </main>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Public Profile / Store / Legal Modals ---
+    function renderExtraModal() {
+      if (!state.modal) return '';
+      if (state.modal.type === 'legal') {
+        const titles = { privacy: 'Privacy Information', terms: 'Terms of Use', support: 'Help & Support' };
+        const bodies = {
+          privacy: 'In this preview workspace, your profile, tasks, ideas and preferences are stored locally in your browser via localStorage. No external servers or third-party trackers receive your data.',
+          terms: 'Use CreatorLab responsibly. Never share passwords, verification codes or private personal information in community posts.',
+          support: 'Sign in to access the Help & Support Centre, or submit feedback directly from the Support page inside your workspace.'
+        };
+        return `
+          <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" data-action="close-modal" data-backdrop="true">
+            <div class="cl-card max-w-md w-full p-6 space-y-3">
+              <h3 class="font-bold text-lg">${titles[state.modal.topic] || 'Information'}</h3>
+              <p class="text-sm text-[var(--text-sec)] leading-relaxed">${bodies[state.modal.topic] || ''}</p>
+              <button data-action="close-modal" class="cl-btn-primary w-full text-sm">Close</button>
+            </div>
+          </div>
+        `;
+      }
+      if (state.modal.type === 'reset') {
+        return `
+          <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" data-action="close-modal" data-backdrop="true">
+            <div class="cl-card max-w-sm w-full p-6 space-y-4">
+              <h3 class="font-bold text-lg text-[var(--danger)]">Reset Local Workspace?</h3>
+              <p class="text-sm text-[var(--text-sec)]">This clears your locally saved tasks, ideas, scripts, finance entries and signs you out.</p>
+              <div class="flex gap-2">
+                <button data-action="close-modal" class="cl-btn-secondary flex-1 text-sm">Cancel</button>
+                <button data-action="execute-reset" class="cl-btn-primary flex-1 text-sm" style="background:var(--danger);">Confirm Reset</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (state.modal.type === 'public-profile') {
+        const uname = state.modal.username;
+        const posts = state.communityPosts.filter(pt => pt.username === uname);
+        const isMe = state.user && state.user.username === uname;
+        const display = isMe ? state.user.name : (posts[0]?.authorName || uname);
+        const verified = uname === 'JustSbuda';
+        return `
+          <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" data-action="close-modal" data-backdrop="true">
+            <div class="cl-card max-w-lg w-full p-6 space-y-4 max-h-[85vh] overflow-y-auto cl-scrollbar">
+              <div class="flex items-center justify-between">
+                <span class="cl-badge">PUBLIC CREATOR PROFILE</span>
+                <button data-action="close-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold flex items-center gap-2">${escapeHtml(display)} ${verified ? '<span class="cl-badge">CREATORLAB VERIFIED</span>' : ''}</h3>
+                <p class="text-xs text-[var(--text-sec)]">@${escapeHtml(uname)}</p>
+                ${isMe && state.user.bio ? `<p class="text-sm mt-2 text-[var(--text-sec)]">${escapeHtml(state.user.bio)}</p>` : ''}
+              </div>
+              <div class="space-y-2">
+                <strong class="text-xs text-[var(--text-sec)]">PUBLIC POSTS (${posts.length})</strong>
+                ${posts.map(pt => `<div class="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm">${escapeHtml(pt.text)}</div>`).join('') || `<p class="text-xs text-[var(--text-sec)]">No public posts yet.</p>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (state.modal.type === 'public-store') {
+        const st = state.store;
+        return `
+          <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" data-action="close-modal" data-backdrop="true">
+            <div class="cl-card max-w-md w-full p-6 space-y-4 max-h-[85vh] overflow-y-auto cl-scrollbar">
+              <div class="flex items-center justify-between"><span class="cl-badge">PUBLIC STORE PREVIEW</span><button data-action="close-modal"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+              <div class="text-center space-y-1">
+                <h3 class="text-xl font-bold">${escapeHtml(st.displayName || state.user?.name || 'Creator Store')}</h3>
+                <p class="text-xs text-[var(--text-sec)]">@${escapeHtml(st.slug || state.user?.username || 'creator')}</p>
+                <p class="text-sm text-[var(--text-sec)]">${escapeHtml(st.bio || '')}</p>
+              </div>
+              <div class="space-y-2">
+                ${st.products.map(pr => `
+                  <div class="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex items-center justify-between">
+                    <div><strong class="text-sm block">${escapeHtml(pr.title)}</strong><span class="text-xs text-[var(--text-sec)]">${escapeHtml(pr.description)}</span></div>
+                    <strong class="text-sm text-[var(--accent-2)]">${pr.price > 0 ? 'R' + pr.price.toFixed(2) : 'Free'}</strong>
+                  </div>
+                `).join('') || `<p class="text-xs text-center text-[var(--text-sec)]">No products listed yet.</p>`}
+              </div>
+              <p class="text-[11px] text-center text-[var(--text-sec)]">Catalogue preview only — checkout and digital delivery are not enabled.</p>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    // --- Canvas / Chart Hydrators ---
+    let financeChartInstance = null;
+    function hydrateVisuals() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (state.activePage === 'thumbnails' && state.route === 'app') {
+        drawThumbnailCanvas();
+      }
+      if (state.activePage === 'finance' && state.route === 'app' && window.Chart) {
+        const canvas = document.getElementById('finance-chart');
+        if (canvas) {
+          if (financeChartInstance) financeChartInstance.destroy();
+          const inc = state.financeEntries.filter(e => e.kind === 'income').reduce((s, e) => s + e.amount, 0);
+          const exp = state.financeEntries.filter(e => e.kind === 'expense').reduce((s, e) => s + e.amount, 0);
+          financeChartInstance = new window.Chart(canvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: ['Income (ZAR)', 'Expenses (ZAR)'],
+              datasets: [{ label: 'Amount (R)', data: [inc, exp], backgroundColor: ['#10B981', '#EF4444'], borderRadius: 8 }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(148,179,224,0.12)' }, ticks: { color: '#A6B3C7' } },
+                x: { grid: { display: false }, ticks: { color: '#A6B3C7' } }
+              }
+            }
+          });
+        }
+      }
+      if (state.activePage === 'coach') {
+        const box = document.getElementById('coach-chat-scroll');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function drawThumbnailCanvas() {
+      const canvas = document.getElementById('thumb-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const style = state._thumbStyle || 'Electric Neon';
+      const topic = state._thumbTopic || 'CreatorLab Video Concept';
+      const overlay = state._thumbText || topic.slice(0, 26).toUpperCase();
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      if (style === 'Cinematic Dark') { grad.addColorStop(0, '#07090E'); grad.addColorStop(1, '#1E293B'); }
+      else if (style === 'Bold High-Contrast') { grad.addColorStop(0, '#0F172A'); grad.addColorStop(1, '#1D4ED8'); }
+      else { grad.addColorStop(0, '#080B12'); grad.addColorStop(0.6, '#121D2D'); grad.addColorStop(1, '#168BFF'); }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Glow accent
+      const rad = ctx.createRadialGradient(w * 0.78, h * 0.35, 20, w * 0.78, h * 0.35, 380);
+      rad.addColorStop(0, 'rgba(0, 217, 255, 0.38)');
+      rad.addColorStop(1, 'transparent');
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, w, h);
+
+      const drawText = () => {
+        ctx.fillStyle = '#00D9FF';
+        ctx.font = 'bold 26px Inter, sans-serif';
+        ctx.fillText('CREATORLAB CONCEPT · ' + style.toUpperCase(), 72, 110);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 74px Inter, sans-serif';
+        const words = overlay.split(' ');
+        let line = '', y = 270;
+        for (const word of words) {
+          const test = line + word + ' ';
+          if (ctx.measureText(test).width > 740 && line) {
+            ctx.fillText(line.trim(), 72, y);
+            line = word + ' ';
+            y += 90;
+          } else {
+            line = test;
+          }
+        }
+        ctx.fillText(line.trim(), 72, y);
+
+        ctx.fillStyle = '#A6B3C7';
+        ctx.font = '500 28px Inter, sans-serif';
+        ctx.fillText(topic.slice(0, 56), 72, h - 85);
+      };
+
+      const refs = state._thumbRefs || [];
+      if (refs.length) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(w - 440, 90, 360, 540, 28);
+          ctx.clip();
+          ctx.drawImage(img, w - 440, 90, 360, 540);
+          ctx.restore();
+          drawText();
+        };
+        img.src = refs[0];
+      } else {
+        drawText();
+      }
+    }
+
+
+    function generateSmartCoachReply(q) {
+      const text = q.toLowerCase().trim();
+      const plat = state.user?.platform || 'YouTube & TikTok';
+      const niche = state.user?.niche || 'content creation';
+      const name = state.user?.name || 'friend';
+      const history = state.coachMessages.slice(-6);
+      const lastAssistant = [...history].reverse().find(m => m.role === 'assistant')?.content || '';
+      const lastUser = [...history].reverse().find((m, idx) => idx > 0 && m.role === 'user')?.content || '';
+
+      if (/^(hi|hey|hello|yo|sup|hiya|hola|what's up|whats up|good morning|good afternoon|good evening)[!?. ]*$/.test(text)) {
+        return `Hey ${name}! How's your day going? What are you thinking about creating next?`;
+      }
+      if (/how are you|how's it going|how you doing/.test(text)) {
+        return `Doing great, ${name}! Ready whenever you are — we can brainstorm video ideas, work on a script, or just talk through where you want to take your ${plat} page. What's on your mind?`;
+      }
+      if (/^(thanks|thank you|thx|appreciate|cool|nice|awesome|got it|bet|okay|ok|sounds good)[!?. ]*$/.test(text)) {
+        return `Anytime! Let me know if you want to tweak anything else or bounce another idea around.`;
+      }
+      if (/stuck|burnout|tired|flop|no views|zero views|nobody watches|give up|discouraged|motivated/.test(text)) {
+        return `Honestly, every creator hits that wall — even channels with huge audiences had stretches where nothing seemed to land. Usually when a video stalls, it isn't that you're bad on camera; it's just the packaging (the first 2 seconds or the title/thumbnail promise).\n\nIf you tell me what your last video was about, we can figure out one small tweak for the next one together.`;
+      }
+      if (/start|beginner|0 subscribers|zero followers|grow my channel|how do i grow/.test(text)) {
+        return `If you're starting fresh on ${plat}, keep it super simple for your first 10 posts:\n1. Pick one clear viewer problem or curiosity topic per video.\n2. Show the main point in the first 3 seconds (skip the "hey guys, welcome back" intro).\n3. Post, see which topic gets the most comments or watch time, and make a Part 2.\n\nWhat kind of videos are you most excited to make?`;
+      }
+      if (/gaming|vlog|comedy|tech|fitness|cooking|music|lifestyle|education|tutorial/.test(text)) {
+        const match = text.match(/gaming|vlog|comedy|tech|fitness|cooking|music|lifestyle|education|tutorial/)[0];
+        return `${match.charAt(0).toUpperCase() + match.slice(1)} is a fun lane on ${plat}, especially if you add your own twist instead of copying the biggest channels. For example, instead of a generic "${match} video," frame it around a specific challenge, mistake, or story.\n\nWant to brainstorm 3 specific ${match} video concepts you could film this week?`;
+      }
+      if (/stat|number|views|analytics|perform|engagement/.test(text)) {
+        if (!state.coachStats.length) {
+          return `You haven't logged any post stats yet — tap "Stats (0)" at the top right to add a post's views and likes, and I'll break down what's working for you.`;
+        }
+        const best = [...state.coachStats].sort((a, b) => b.views - a.views)[0];
+        const totViews = state.coachStats.reduce((s, p) => s + p.views, 0);
+        const totLikes = state.coachStats.reduce((s, p) => s + p.likes, 0);
+        const er = totViews ? ((totLikes / totViews) * 100).toFixed(2) : '0.00';
+        return `Here's what your ${state.coachStats.length} logged post(s) show:\n• Total views: ${totViews.toLocaleString()} (${er}% like rate)\n• Best performer: "${best.title}" (${best.views.toLocaleString()} views)\n\nMaking a follow-up or deeper breakdown of "${best.title}" is your highest-percentage next move.`;
+      }
+      if (/schedule|shoot|task|what should i film|calendar/.test(text)) {
+        const nextShoot = state.shoots[0];
+        const openTasks = state.tasks.filter(t => t.status !== 'Done');
+        let msg = '';
+        if (nextShoot) msg += `You have "${nextShoot.title}" scheduled for ${nextShoot.date} at ${nextShoot.time} (${nextShoot.platform}).\n`;
+        if (openTasks.length) msg += `Open tasks: ${openTasks.length} (next up: "${openTasks[0].title}").`;
+        return msg || `Your schedule is clear right now — want to plan a quick video to film today?`;
+      }
+      if (/hook|opening|first 3|intro/.test(text)) {
+        const topic = text.replace(/write|give me|help me|a|an|for|hook|opening|3-second|first 3 seconds|about|me/g, '').trim() || lastUser || niche;
+        return `Here are 3 natural hooks you could say on camera for "${topic}":\n1. "If I had to start ${topic} from scratch today, this is the first thing I'd change."\n2. "Most people do ${topic} backwards — here's why."\n3. "I tested ${topic} for a week, and one thing surprised me."\n\nDo any of those sound like your natural voice?`;
+      }
+      if (/idea|brainstorm|topic|what to post/.test(text)) {
+        return `Here are 3 ${plat} ideas you could film without overcomplicating the setup:\n1. "One tiny change that improved my workflow" (fast, relatable)\n2. "Expectation vs. Reality" in ${niche} (great for comments)\n3. "Answering the #1 question beginners ask me"\n\nWhich one feels easiest to shoot first?`;
+      }
+      if (/script|outline|write/.test(text)) {
+        const topic = q.length > 18 ? q : (lastUser || niche);
+        return `Here's a conversational 45-second outline for "${topic}":\n• 0:00 Hook: Start mid-thought with the result or problem.\n• 0:05 Context: 1–2 short sentences on why it matters.\n• 0:15 Main Point: Show the real example or steps visually.\n• 0:40 Close: Ask viewers one genuine question in the comments.\n\nWant me to adjust the tone to be funnier or more direct?`;
+      }
+      if (/yes|yeah|sure|please|do that|go ahead|tell me more/.test(text) && lastAssistant) {
+        return `Let's roll with that! Tell me the exact topic or draft you have in mind, and I'll help you shape the opening line and structure right here.`;
+      }
+      return `I hear you on "${q.slice(0, 90)}". Tell me a bit more about what you're aiming for (or paste a rough idea/draft), and we can bounce ideas back and forth — or if you want full open-ended AI replies on any subject in the world, tap "Connect Gemini" at the top right.`;
+    }
+
+    async function askGeminiCoach(latestUserMsg) {
+      const ctx = {
+        creator: state.user?.name,
+        platform: state.user?.platform,
+        niche: state.user?.niche,
+        loggedStats: state.coachStats.slice(0, 10),
+        upcomingShoots: state.shoots.slice(0, 5),
+        openTasks: state.tasks.filter(t => t.status !== 'Done').slice(0, 5)
+      };
+      const contents = state.coachMessages.slice(-12).map(m => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.content }]
+      }));
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.geminiApiKey);
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: 'You are CreatorLab Coach, a warm, practical, conversational assistant for YouTube/TikTok/social-media creators. Talk naturally like a real collaborator, keep answers concise and actionable, and never invent social analytics that are not in this user context: ' + JSON.stringify(ctx) }]
+          },
+          contents
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || ('HTTP ' + res.status));
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!reply) throw new Error('Empty response from Gemini');
+      return reply.trim();
+    }
+
+    // --- Main Render ---
+    function render() {
+      const root = document.getElementById('app');
+      let html = '';
+      if (!state.user || state.route === 'landing') {
+        html = renderLanding();
+      } else if (!state.user.onboardingDone) {
+        html = renderOnboarding();
+      } else {
+        html = renderAppShell();
+      }
+      html += renderAuthModal();
+      html += renderExtraModal();
+      if (state.toast) {
+        html += `<div class="fixed bottom-5 right-5 z-50 cl-card px-4 py-3 text-sm font-medium border-[var(--accent)] shadow-xl">${escapeHtml(state.toast.msg)}</div>`;
+      }
+      root.innerHTML = html;
+      hydrateVisuals();
+    }
+
+    // --- Event Delegation ---
+    document.addEventListener('click', (e) => {
+      const targetEl = e.target instanceof Element ? e.target : e.target.parentElement;
+      if (!targetEl) return;
+      const navBtn = targetEl.closest('[data-nav]');
+      if (navBtn) {
+        Sound.play('navigate');
+        if (!state.user) { state.authModal = 'signin'; render(); return; }
+        navigate(navBtn.getAttribute('data-nav'));
+        return;
+      }
+
+      const actEl = targetEl.closest('[data-action]');
+      if (!actEl) return;
+      if (actEl.hasAttribute('data-backdrop') && e.target !== actEl) return;
+      const act = actEl.getAttribute('data-action');
+      Sound.play(act.includes('confirm') || act.includes('execute') ? 'confirm' : 'click');
+
+      if (act === 'open-signin') { state.authModal = 'signin'; render(); }
+      else if (act === 'open-signup') { state.authModal = 'signup'; render(); }
+      else if (act === 'close-auth' || act === 'close-auth-backdrop') { state.authModal = null; render(); }
+      else if (act === 'enter-app') { state.route = 'app'; state.activePage = 'overview'; persist(); render(); }
+      else if (act === 'go-collab') { state.route = 'app'; state.activePage = 'collab'; persist(); render(); }
+      else if (act === 'go-subscription') { state.route = 'app'; state.activePage = 'subscription'; persist(); render(); }
+      else if (act === 'go-support') { state.route = 'app'; state.activePage = 'support'; persist(); render(); }
+      else if (act === 'go-landing') { state.route = 'landing'; persist(); render(); }
+      else if (act === 'open-mobile-menu') { state.mobileMenuOpen = true; render(); }
+      else if (act === 'close-mobile-menu') { state.mobileMenuOpen = false; render(); }
+      else if (act === 'demo-google-signin') {
+        state.user = {
+          id: 'u_demo', name: 'Demo Creator', email: 'creator@creatorlab.local',
+          username: 'democreator', platform: 'YouTube', niche: 'Creator Tech',
+          bio: 'Building videos and testing CreatorLab 2.0.', verifiedOwner: false,
+          onboardingDone: false, onboarding: {}
+        };
+        state.authModal = null; state.route = 'app'; state.onboardingStep = 0;
+        persist(); render();
+      }
+      else if (act === 'sign-out') {
+        state.user = null; state.route = 'landing'; persist(); render();
+      }
+      else if (act === 'select-onboarding') {
+        const k = actEl.getAttribute('data-key'), v = actEl.getAttribute('data-val');
+        state.user.onboarding = Object.assign({}, state.user.onboarding, { [k]: v });
+        if (k === 'platform') state.user.platform = v;
+        persist(); render();
+      }
+      else if (act === 'onboarding-prev') {
+        if (state.onboardingStep > 0) state.onboardingStep--;
+        render();
+      }
+      else if (act === 'onboarding-next') {
+        if (state.onboardingStep < 2) { state.onboardingStep++; render(); }
+        else { state.user.onboardingDone = true; persist(); render(); }
+      }
+      else if (act === 'skip-onboarding') {
+        state.user.onboardingDone = true; persist(); render();
+      }
+      else if (act === 'toggle-sound') {
+        Sound.enabled = !Sound.enabled; Sound.save(); render();
+      }
+      else if (act === 'open-legal') {
+        state.modal = { type: 'legal', topic: actEl.getAttribute('data-legal') }; render();
+      }
+      else if (act === 'close-modal') {
+        state.modal = null; render();
+      }
+      else if (act === 'confirm-reset') {
+        state.modal = { type: 'reset' }; render();
+      }
+      else if (act === 'execute-reset') {
+        state = createDefaultState();
+        applyTheme(); persist(); render();
+        showToast('Workspace reset.');
+      }
+      else if (act === 'delete-idea') {
+        const id = actEl.getAttribute('data-id');
+        state.ideas = state.ideas.filter(i => i.id !== id); persist(); render();
+      }
+      else if (act === 'idea-to-script') {
+        const idea = state.ideas.find(i => i.id === actEl.getAttribute('data-id'));
+        if (idea) {
+          state.scripts.unshift({
+            id: 'sc_' + Date.now(), topic: idea.title,
+            body: `HOOK (0:00): ${idea.hook}\n\nSETUP (0:05): Introduce why ${idea.title} matters.\n\nCORE VALUE (0:15): Break down 3 actionable steps.\n\nCTA (0:45): Ask viewers to comment their biggest takeaway.`
+          });
+          state.activePage = 'scripts'; persist(); render();
+          showToast('Draft script created from idea.');
+        }
+      }
+      else if (act === 'copy-script') {
+        const sc = state.scripts.find(s => s.id === actEl.getAttribute('data-id'));
+        if (sc) copyText(sc.body, 'Script copied.');
+      }
+      else if (act === 'delete-script') {
+        const id = actEl.getAttribute('data-id');
+        state.scripts = state.scripts.filter(s => s.id !== id); persist(); render();
+      }
+      else if (act === 'copy-caption') {
+        if (state._lastCaption) copyText(state._lastCaption, 'Caption copied.');
+      }
+      else if (act === 'toggle-task') {
+        const id = actEl.getAttribute('data-id');
+        state.tasks = state.tasks.map(t => t.id === id ? Object.assign({}, t, { status: t.status === 'Done' ? 'To do' : 'Done' }) : t);
+        persist(); render();
+      }
+      else if (act === 'delete-task') {
+        const id = actEl.getAttribute('data-id');
+        state.tasks = state.tasks.filter(t => t.id !== id); persist(); render();
+      }
+      else if (act === 'delete-shoot') {
+        const id = actEl.getAttribute('data-id');
+        state.shoots = state.shoots.filter(s => s.id !== id); persist(); render();
+      }
+      else if (act === 'clear-thumb-ref') {
+        state._thumbRefs = []; render();
+      }
+      else if (act === 'download-thumb') {
+        const c = document.getElementById('thumb-canvas');
+        if (c) {
+          const a = document.createElement('a');
+          a.href = c.toDataURL('image/png');
+          a.download = 'creatorlab-thumbnail.png';
+          a.click();
+          showToast('Thumbnail PNG downloaded.');
+        }
+      }
+      else if (act === 'copy-suite') {
+        const txt = state.activePage === 'repurposer' ? state._repurposeOut : state._assistantOut;
+        if (txt) copyText(txt, 'Content pack copied.');
+      }
+      else if (act === 'delete-finance') {
+        const id = actEl.getAttribute('data-id');
+        state.financeEntries = state.financeEntries.filter(f => f.id !== id); persist(); render();
+      }
+      else if (act === 'select-collab') {
+        state.activeCollabId = actEl.getAttribute('data-id'); persist(); render();
+      }
+      else if (act === 'copy-invite') {
+        copyText(actEl.getAttribute('data-code'), 'Invite code copied.');
+      }
+      else if (act === 'react-post') {
+        const id = actEl.getAttribute('data-id'), rx = actEl.getAttribute('data-reaction');
+        state.communityPosts = state.communityPosts.map(pt => {
+          if (pt.id !== id) return pt;
+          let likes = pt.likes, dislikes = pt.dislikes, next = rx;
+          if (pt.myReaction === rx) {
+            next = null;
+            if (rx === 'like') likes = Math.max(0, likes - 1); else dislikes = Math.max(0, dislikes - 1);
+          } else {
+            if (pt.myReaction === 'like') likes = Math.max(0, likes - 1);
+            if (pt.myReaction === 'dislike') dislikes = Math.max(0, dislikes - 1);
+            if (rx === 'like') likes++; else dislikes++;
+          }
+          return Object.assign({}, pt, { likes, dislikes, myReaction: next });
+        });
+        persist(); render();
+      }
+      else if (act === 'delete-post') {
+        const id = actEl.getAttribute('data-id');
+        state.communityPosts = state.communityPosts.filter(pt => pt.id !== id); persist(); render();
+      }
+      else if (act === 'report-post') {
+        const id = actEl.getAttribute('data-id');
+        state.communityPosts = state.communityPosts.filter(pt => pt.id !== id);
+        persist(); render(); showToast('Post hidden and reported.');
+      }
+      else if (act === 'view-public-profile') {
+        state.modal = { type: 'public-profile', username: actEl.getAttribute('data-username') }; render();
+      }
+      else if (act === 'preview-store') {
+        state.modal = { type: 'public-store' }; render();
+      }
+      else if (act === 'delete-product') {
+        const id = actEl.getAttribute('data-id');
+        state.store.products = state.store.products.filter(pr => pr.id !== id); persist(); render();
+      }
+      else if (act === 'mark-all-read') {
+        state.notifications = state.notifications.map(n => Object.assign({}, n, { read: true })); persist(); render();
+      }
+      else if (act === 'delete-notif') {
+        const id = actEl.getAttribute('data-id');
+        state.notifications = state.notifications.filter(n => n.id !== id); persist(); render();
+      }
+      else if (act === 'academy-prev') {
+        if (state.academyStep > 0) state.academyStep--; render();
+      }
+      else if (act === 'academy-next') {
+        state.academyStep = (state.academyStep + 1) % 5; render();
+      }
+      else if (act === 'toggle-ai-config') {
+        state._showAiConfig = !state._showAiConfig; render();
+      }
+      else if (act === 'toggle-coach-stats') {
+        state._showCoachStats = !state._showCoachStats; render();
+      }
+      else if (act === 'remove-ai-key') {
+        state.geminiApiKey = ''; state._showAiConfig = false; persist(); render();
+        showToast('Disconnected Gemini API key. Using Local Coach.');
+      }
+      else if (act === 'clear-coach-chat') {
+        state.coachMessages = [{ role: 'assistant', content: 'Fresh chat! What are we working on today?' }];
+        persist(); render();
+      }
+      else if (act === 'coach-quick') {
+        const inp = document.getElementById('coach-input');
+        const pr = actEl.getAttribute('data-prompt');
+        if (inp && pr) { inp.value = pr; document.getElementById('coach-form')?.requestSubmit(); }
+      }
+      else if (act === 'delete-stat') {
+        const id = Number(actEl.getAttribute('data-id'));
+        state.coachStats = state.coachStats.filter(st => st.id !== id);
+        persist(); render();
+      }
+    });
+
+    // --- Form Submissions ---
+    document.addEventListener('submit', (e) => {
+      const form = e.target;
+      e.preventDefault();
+      Sound.play('confirm');
+
+      if (form.id === 'auth-form') {
+        const email = document.getElementById('auth-email').value.trim();
+        const nameInput = document.getElementById('auth-name');
+        const name = nameInput ? nameInput.value.trim() : email.split('@')[0];
+        const uname = name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || 'creator';
+        state.user = {
+          id: 'u_' + Date.now(), name, email, username: uname,
+          platform: 'YouTube', niche: '', bio: '', verifiedOwner: uname === 'justsbuda',
+          onboardingDone: state.authModal === 'signin', onboarding: {}
+        };
+        state.authModal = null; state.route = 'app'; state.onboardingStep = 0;
+        persist(); render();
+      }
+      else if (form.id === 'idealab-form') {
+        const niche = document.getElementById('idea-niche').value.trim();
+        const platform = document.getElementById('idea-platform').value;
+        const angle = document.getElementById('idea-angle').value;
+        const templates = [
+          { title: `${angle}: ${niche}`, hook: `Stop scrolling if you're trying ${niche} the hard way.` },
+          { title: `3 things nobody tells you about ${niche}`, hook: `Here is what actually changed my results in ${niche}.` },
+          { title: `I tested ${niche} for 7 days`, hook: `Day 1 vs Day 7 — here is the honest breakdown.` }
+        ];
+        templates.forEach((t, idx) => {
+          state.ideas.unshift({ id: 'id_' + Date.now() + '_' + idx, title: t.title, hook: t.hook, platform, angle });
+        });
+        persist(); render(); showToast('3 video ideas added to Idea Lab.');
+      }
+      else if (form.id === 'script-form') {
+        const topic = document.getElementById('script-topic').value.trim();
+        const platform = document.getElementById('script-platform').value;
+        const tone = document.getElementById('script-tone').value;
+        state.scripts.unshift({
+          id: 'sc_' + Date.now(), topic,
+          body: `[${platform} · ${tone}]\nHOOK (0:00): Most creators miss this about ${topic}...\nSETUP (0:05): Here is why it matters right now.\nVALUE (0:15): Walk through 2-3 clear visual examples.\nCTA (0:45): Save this and tell me your thoughts below.`
+        });
+        persist(); render(); showToast('Script draft saved.');
+      }
+      else if (form.id === 'caption-form') {
+        const topic = document.getElementById('cap-topic').value.trim();
+        const plat = document.getElementById('cap-platform').value;
+        const tone = document.getElementById('cap-tone').value;
+        state._lastCaption = `${topic}\n\nWhich part would you try first? (${tone} · ${plat})\n\n#creatorlab #contentcreator #${plat.toLowerCase().replace(/\s+/g, '')}`;
+        render();
+      }
+      else if (form.id === 'task-form') {
+        const title = document.getElementById('task-title').value.trim();
+        const due = document.getElementById('task-due').value;
+        state.tasks.unshift({ id: 't_' + Date.now(), title, due, status: 'To do' });
+        addNotification('New planner task', title, 'planner', 'Task');
+        persist(); render(); showToast('Task added.');
+      }
+      else if (form.id === 'shoot-form') {
+        const title = document.getElementById('shoot-title').value.trim();
+        const date = document.getElementById('shoot-date').value;
+        const time = document.getElementById('shoot-time').value;
+        const platform = document.getElementById('shoot-platform').value;
+        state.shoots.unshift({ id: 's_' + Date.now(), title, date, time, platform });
+        addNotification('Shoot scheduled: ' + title, `${date} at ${time} (${platform})`, 'planner', 'Shoot');
+        persist(); render(); showToast('Video shoot scheduled.');
+      }
+      else if (form.id === 'ai-key-form') {
+        const k = document.getElementById('gemini-key-input').value.trim();
+        state.geminiApiKey = k;
+        state._showAiConfig = false;
+        persist(); render();
+        showToast(k ? 'Gemini API key saved! You can now chat with Live AI.' : 'API key cleared.');
+      }
+      else if (form.id === 'coach-form') {
+        const input = document.getElementById('coach-input');
+        const q = input.value.trim();
+        if (!q || state._coachBusy) return;
+        state.coachMessages.push({ role: 'user', content: q });
+        input.value = '';
+        if (state.geminiApiKey) {
+          state._coachBusy = true;
+          persist(); render();
+          askGeminiCoach(q).then(reply => {
+            state.coachMessages.push({ role: 'assistant', content: reply });
+          }).catch(err => {
+            state.coachMessages.push({ role: 'assistant', content: 'Live Gemini error: ' + (err.message || 'Request failed') + '\n\nFalling back to local reply:\n' + generateSmartCoachReply(q) });
+          }).finally(() => {
+            state._coachBusy = false;
+            persist(); render();
+          });
+        } else {
+          state._coachBusy = true;
+          persist(); render();
+          const replyText = generateSmartCoachReply(q);
+          setTimeout(() => {
+            state.coachMessages.push({ role: 'assistant', content: replyText });
+            state._coachBusy = false;
+            Sound.play('confirm');
+            persist(); render();
+          }, 800);
+        }
+      }
+      else if (form.id === 'stat-form') {
+        const title = document.getElementById('stat-title').value.trim();
+        const views = Math.max(0, Number(document.getElementById('stat-views').value) || 0);
+        const likes = Math.max(0, Number(document.getElementById('stat-likes').value) || 0);
+        state.coachStats.unshift({ id: Date.now(), title, views, likes, comments: 0 });
+        persist(); render(); showToast('Post stats saved.');
+      }
+      else if (form.id === 'thumb-form') {
+        state._thumbTopic = document.getElementById('thumb-topic').value.trim();
+        state._thumbText = document.getElementById('thumb-text').value.trim();
+        state._thumbStyle = document.getElementById('thumb-style').value;
+        drawThumbnailCanvas();
+        showToast('16:9 concept updated.');
+      }
+      else if (form.id === 'retention-form') {
+        const script = document.getElementById('ret-script').value.trim();
+        state._retScript = script;
+        const len = script.length;
+        if (len < 15) { showToast('Paste a longer script or transcript first.', 'warn'); return; }
+        const hasQuestion = /\?|why|how|stop|secret|truth/i.test(script.slice(0, 140));
+        const hasCta = /comment|subscribe|follow|save|link/i.test(script.slice(-160));
+        const hook = hasQuestion ? 84 : 66;
+        const pacing = len > 180 ? 80 : 70;
+        const cta = hasCta ? 86 : 62;
+        state._retentionResult = {
+          overall: Math.round((hook + pacing + cta) / 3),
+          hook, pacing, cta,
+          openingFeedback: hasQuestion ? 'Strong curiosity trigger in the opening lines.' : 'Consider leading with a sharper question or bold contrast in the first 3 seconds.',
+          pacingFeedback: 'Keep transitions tight every 5–8 seconds to hold viewer attention.',
+          ctaFeedback: hasCta ? 'Clear call-to-action detected near the end.' : 'Add one specific viewer prompt (comment, save or follow) at the close.',
+          rewrittenHook: `"Most creators overlook this one detail—here is how to fix it in 30 seconds."`
+        };
+        render();
+      }
+      else if (form.id === 'repurpose-form' || form.id === 'assistant-form') {
+        const src = document.getElementById('suite-input').value.trim();
+        const plat = document.getElementById('suite-platform').value;
+        if (form.id === 'repurpose-form') {
+          state._repurposeOut = `TIKTOK / REELS:\nHook: "${src.slice(0, 60)}..."\nFormat: Fast 45s visual breakdown.\n\nYOUTUBE SHORTS:\nTight 3-beat cut with bold captions.\n\nLONG-FORM (${plat}):\nExpand into a 5-minute step-by-step walkthrough with examples.`;
+        } else {
+          state._assistantOut = `IDEA: ${src}\nHOOK: "Stop scrolling—here is the real breakdown."\nTITLES:\n- I Tested ${src.slice(0, 30)}\n- The Truth About ${src.slice(0, 30)}\nSHOOT PLAN: 1. Hook close-up · 2. Screen/B-roll · 3. Recap & CTA.`;
+        }
+        render();
+      }
+      else if (form.id === 'finance-form') {
+        const kind = document.getElementById('fin-kind').value;
+        const title = document.getElementById('fin-title').value.trim();
+        const amount = Number(document.getElementById('fin-amount').value);
+        const date = document.getElementById('fin-date').value;
+        if (!Number.isFinite(amount) || amount <= 0) { showToast('Enter a valid amount above R0.', 'warn'); return; }
+        state.financeEntries.unshift({ id: 'f_' + Date.now(), kind, title, amount, date });
+        persist(); render(); showToast('Finance entry saved.');
+      }
+      else if (form.id === 'collab-create-form') {
+        const title = document.getElementById('collab-title').value.trim();
+        const code = Math.random().toString(16).slice(2, 10).toUpperCase();
+        const proj = { id: 'p_' + Date.now(), title, inviteCode: code, ownerId: state.user.id, items: [] };
+        state.collabProjects.unshift(proj);
+        state.activeCollabId = proj.id;
+        persist(); render(); showToast('Project created. Invite code: ' + code);
+      }
+      else if (form.id === 'collab-join-form') {
+        const code = document.getElementById('collab-code').value.trim().toUpperCase();
+        const found = state.collabProjects.find(pr => pr.inviteCode === code);
+        if (!found) { showToast('No project found for that invite code.', 'warn'); return; }
+        state.activeCollabId = found.id; persist(); render(); showToast('Opened shared project.');
+      }
+      else if (form.id === 'collab-item-form') {
+        const kind = document.getElementById('collab-kind').value;
+        const content = document.getElementById('collab-content').value.trim();
+        const proj = state.collabProjects.find(pr => pr.id === state.activeCollabId);
+        if (proj && content) {
+          proj.items.push({ id: 'ci_' + Date.now(), kind, content, author: state.user.name, createdAt: new Date().toISOString() });
+          persist(); render();
+        }
+      }
+      else if (form.id === 'community-form') {
+        const text = document.getElementById('comm-text').value.trim();
+        const category = document.getElementById('comm-cat').value;
+        state.communityPosts.unshift({
+          id: 'cp_' + Date.now(), authorName: state.user.name, username: state.user.username,
+          verifiedOwner: state.user.verifiedOwner, category, text,
+          createdAt: new Date().toISOString(), likes: 0, dislikes: 0, myReaction: null, comments: []
+        });
+        persist(); render(); showToast('Post published.');
+      }
+      else if (form.classList.contains('comment-form')) {
+        const pid = form.getAttribute('data-post-id');
+        const txt = form.querySelector('input').value.trim();
+        const post = state.communityPosts.find(pt => pt.id === pid);
+        if (post && txt) {
+          post.comments.push({
+            id: 'cm_' + Date.now(), authorName: state.user.name, username: state.user.username,
+            verifiedOwner: state.user.verifiedOwner, text: txt, createdAt: new Date().toISOString(),
+            likes: 0, dislikes: 0, myReaction: null, parentId: null, deleted: false
+          });
+          persist(); render();
+        }
+      }
+      else if (form.id === 'profile-form') {
+        state.user.name = document.getElementById('prof-name').value.trim();
+        state.user.username = document.getElementById('prof-username').value.trim().toLowerCase().replace(/[^a-z0-9._]/g, '');
+        state.user.platform = document.getElementById('prof-platform').value;
+        state.user.niche = document.getElementById('prof-niche').value.trim();
+        state.user.bio = document.getElementById('prof-bio').value.trim();
+        state.user.verifiedOwner = state.user.username === 'justsbuda';
+        persist(); render(); showToast('Profile saved.');
+      }
+      else if (form.id === 'store-form') {
+        state.store.displayName = document.getElementById('store-name').value.trim();
+        state.store.slug = document.getElementById('store-slug').value.trim().toLowerCase().replace(/[^a-z0-9._]/g, '');
+        state.store.bio = document.getElementById('store-bio').value.trim();
+        state.store.published = true;
+        persist(); render(); showToast('Store identity saved.');
+      }
+      else if (form.id === 'store-product-form') {
+        const title = document.getElementById('prod-title').value.trim();
+        const price = Math.max(0, Number(document.getElementById('prod-price').value) || 0);
+        const description = document.getElementById('prod-desc').value.trim();
+        state.store.products.push({ id: 'pr_' + Date.now(), title, price, description });
+        persist(); render(); showToast('Product added to catalogue.');
+      }
+      else if (form.id === 'support-form') {
+        const category = document.getElementById('sup-cat').value;
+        const message = document.getElementById('sup-msg').value.trim();
+        state.supportReports.unshift({ id: 'sr_' + Date.now(), category, message, status: 'Received' });
+        persist(); render(); showToast('Support report saved.');
+      }
+    });
+
+    // --- Live Change Listeners (Settings & File Inputs) ---
+    document.addEventListener('change', (e) => {
+      const el = e.target;
+      if (el.id === 'set-theme') { state.settings.theme = el.value; applyTheme(); persist(); render(); }
+      else if (el.id === 'set-accent') { state.settings.accent = el.value; applyTheme(); persist(); render(); }
+      else if (el.id === 'set-density') { state.settings.density = el.value; applyTheme(); persist(); render(); }
+      else if (el.id === 'thumb-ref-input' && el.files && el.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => { state._thumbRefs = [String(reader.result)]; render(); };
+        reader.readAsDataURL(el.files[0]);
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.id === 'set-volume') {
+        Sound.volume = Number(e.target.value);
+        Sound.save();
+      }
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
